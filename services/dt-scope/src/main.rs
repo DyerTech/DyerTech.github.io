@@ -52,17 +52,18 @@ struct Summary {
 #[derive(Debug, Serialize, sqlx::FromRow)]
 struct PageCount { path: String, views: i64 }
 
-fn required(name: &str) -> Result<String, String> {
-    env::var(name).map_err(|_| format!("Required environment variable {name} is not set"))
+fn required(name: &str) -> Result<String, std::io::Error> {
+    env::var(name).map_err(|_| std::io::Error::new(std::io::ErrorKind::NotFound, format!("Required environment variable {name} is not set")))
 }
 
-fn parse_origins(raw: &str) -> Result<Vec<String>, String> {
+fn parse_origins(raw: &str) -> Result<Vec<String>, std::io::Error> {
+    let invalid = |message: String| std::io::Error::new(std::io::ErrorKind::InvalidInput, message);
     let values: Vec<String> = raw.split(',').map(str::trim).filter(|s| !s.is_empty()).map(str::to_owned).collect();
-    if values.is_empty() { return Err("DT_SCOPE_ALLOWED_ORIGINS must contain at least one exact origin".into()); }
+    if values.is_empty() { return Err(invalid("DT_SCOPE_ALLOWED_ORIGINS must contain at least one exact origin".into())); }
     for value in &values {
-        let parsed = Url::parse(value).map_err(|_| format!("Invalid allowed origin: {value}"))?;
+        let parsed = Url::parse(value).map_err(|_| invalid(format!("Invalid allowed origin: {value}")))?;
         if !matches!(parsed.scheme(), "https" | "http") || parsed.origin().ascii_serialization() != *value || parsed.path() != "/" {
-            return Err(format!("Origin must be scheme + host + optional port only: {value}"));
+            return Err(invalid(format!("Origin must be scheme + host + optional port only: {value}")));
         }
     }
     Ok(values)
@@ -145,7 +146,7 @@ fn authorized(headers: &HeaderMap, expected_hash: &[u8]) -> bool {
     let Some(value) = headers.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok()) else { return false; };
     let Some(token) = value.strip_prefix("Bearer ") else { return false; };
     let actual = Sha256::digest(token.as_bytes());
-    actual.as_slice().ct_eq(expected_hash).into()
+    (&actual[..]).ct_eq(expected_hash).into()
 }
 
 async fn summary(State(state): State<AppState>, headers: HeaderMap) -> impl IntoResponse {
