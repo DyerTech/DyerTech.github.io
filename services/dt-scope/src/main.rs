@@ -15,7 +15,6 @@ struct AppState {
     db: SqlitePool,
     allowed_origins: Arc<Vec<String>>,
     admin_token_hash: Arc<Vec<u8>>,
-    retention_days: i64,
 }
 
 #[derive(Debug, Deserialize)]
@@ -152,11 +151,22 @@ fn authorized(headers: &HeaderMap, expected_hash: &[u8]) -> bool {
 async fn summary(State(state): State<AppState>, headers: HeaderMap) -> impl IntoResponse {
     if !authorized(&headers, &state.admin_token_hash) { return StatusCode::UNAUTHORIZED.into_response(); }
     let since = (Utc::now() - Duration::hours(24)).to_rfc3339();
-    let page_views = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM events WHERE kind='page_view' AND received_at >= ?").bind(&since).fetch_one(&state.db).await.unwrap_or(0);
-    let sessions = sqlx::query_scalar::<_, i64>("SELECT COUNT(DISTINCT session_id) FROM events WHERE kind='session_start' AND received_at >= ?").bind(&since).fetch_one(&state.db).await.unwrap_or(0);
-    let visitors = sqlx::query_scalar::<_, i64>("SELECT COUNT(DISTINCT visitor_id) FROM events WHERE received_at >= ?").bind(&since).fetch_one(&state.db).await.unwrap_or(0);
-    let events = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM events WHERE received_at >= ?").bind(&since).fetch_one(&state.db).await.unwrap_or(0);
-    let top_pages = sqlx::query_as::<_, PageCount>("SELECT path, COUNT(*) AS views FROM events WHERE kind='page_view' AND received_at >= ? GROUP BY path ORDER BY views DESC LIMIT 10").bind(&since).fetch_all(&state.db).await.unwrap_or_default();
+    let metrics = sqlx::query_as::<_, (i64, i64, i64, i64)>(
+        "SELECT
+          (SELECT COUNT(*) FROM events WHERE kind='page_view' AND received_at >= ?),
+          (SELECT COUNT(DISTINCT session_id) FROM events WHERE kind='session_start' AND received_at >= ?),
+          (SELECT COUNT(DISTINCT visitor_id) FROM events WHERE received_at >= ?),
+          (SELECT COUNT(*) FROM events WHERE received_at >= ?)"
+    ).bind(&since).bind(&since).bind(&since).bind(&since).fetch_one(&state.db).await;
+    let (page_views, sessions, visitors, events) = match metrics {
+        Ok(values) => values,
+        Err(err) => { error!(error=%err, "analytics summary query failed"); return StatusCode::SERVICE_UNAVAILABLE.into_response(); }
+    };
+    let top_pages = match sqlx::query_as::<_, PageCount>("SELECT path, COUNT(*) AS views FROM events WHERE kind='page_view' AND received_at >= ? GROUP BY path ORDER BY views DESC LIMIT 10")
+        .bind(&since).fetch_all(&state.db).await {
+        Ok(rows) => rows,
+        Err(err) => { error!(error=%err, "top pages query failed"); return StatusCode::SERVICE_UNAVAILABLE.into_response(); }
+    };
     (StatusCode::OK, Json(Summary { since, page_views, sessions, visitors, events, top_pages })).into_response()
 }
 
@@ -179,7 +189,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     initialize(&db).await?;
     let removed = prune(&db, retention_days).await?;
     info!(removed, retention_days, "retention sweep completed");
-    let state = AppState { db, allowed_origins: Arc::new(origins.clone()), admin_token_hash: Arc::new(Sha256::digest(admin_token.as_bytes()).to_vec()), retention_days };
+    let state = AppState { db, allowed_origins: Arc::new(origins.clone()), admin_token_hash: Arc::new(Sha256::digest(admin_token.as_bytes()).to_vec()) };
     let cors = CorsLayer::new().allow_origin(AllowOrigin::list(origins.iter().map(|v| v.parse().expect("validated origin"))))
         .allow_methods([http::Method::POST, http::Method::GET]).allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION]).max_age(StdDuration::from_secs(600));
     let app = Router::new().route("/healthz", get(health)).route("/v1/events", post(ingest))
