@@ -1,0 +1,35 @@
+name: DT-SCOPE CI
+
+on:
+  push:
+    paths:
+      - "services/dt-scope/**"
+      - ".github/workflows/dt-scope-ci.yml"
+  pull_request:
+    paths:
+      - "services/dt-scope/**"
+      - ".github/workflows/dt-scope-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/dt-scope
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: services/dt-scope
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Compile and test
+        run: cargo test --locked
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
