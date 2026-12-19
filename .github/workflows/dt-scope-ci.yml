@@ -1,13 +1,18 @@
 name: DT-SCOPE CI
 
+# Build and test only on Dyer-Tech-controlled hardware.
+# Register the Galaxy Book Pro as a self-hosted ARM64 Windows runner
+# with labels: self-hosted, Windows, ARM64, dyertech.
 on:
   push:
     paths:
       - "services/dt-scope/**"
+      - "scripts/verify-dt-scope.ps1"
       - ".github/workflows/dt-scope-ci.yml"
   pull_request:
     paths:
       - "services/dt-scope/**"
+      - "scripts/verify-dt-scope.ps1"
       - ".github/workflows/dt-scope-ci.yml"
 
 permissions:
@@ -15,21 +20,20 @@ permissions:
 
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, ARM64, dyertech]
     defaults:
       run:
         working-directory: services/dt-scope
+        shell: pwsh
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: services/dt-scope
+      - name: Verify Rust toolchain
+        run: |
+          rustc --version
+          cargo --version
       - name: Format check
         run: cargo fmt --all -- --check
       - name: Compile and test
-        run: cargo test
+        run: cargo test --locked --offline
       - name: Clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked --offline --all-targets -- -D warnings
