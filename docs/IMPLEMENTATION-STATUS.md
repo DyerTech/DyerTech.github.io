@@ -4,18 +4,38 @@
 **Repository:** DyerTech/DyerTech.github.io  
 **Branch:** main
 
-## Public website
+## Public website — multi-page release
 
 | Workstream | State | Evidence |
 |---|---|---|
-| Repository access | Confirmed | Connected DyerTech account has write/admin permission |
-| Public homepage | Source committed | `index.html` |
-| Responsive layout and portfolio filtering | Implemented in source | CSS breakpoints and browser-side filtering |
-| Accessibility foundations | Implemented in source | Semantic landmarks, labels, focus states, reduced-motion support |
-| Third-party runtime dependencies | None on public page | No external scripts, fonts, analytics, or runtime CDN |
+| Dedicated page architecture | Source committed | Root homepage plus five independent HTML pages under `pages/` |
+| Navigation tabs | Implemented in source | Shared primary navigation with active-page indication |
+| Mobile navigation | Implemented in source | Accessible menu toggle and responsive navigation |
+| Shared design system | Source committed | `assets/css/site.css` |
+| Shared interaction layer | Source committed | `assets/js/site.js` |
+| Portfolio directory | Implemented in source | Search, category filters, live result count, empty state |
+| Engineering page | Implemented in source | Trust boundaries, resilience, cryptographic integrity, verification gates |
+| Company page | Implemented in source | Company purpose, portfolio boundaries, provenance approach |
+| Commercial page | Implemented in source | Licensing, integration, research, engineering engagement descriptions |
+| Contact page | Implemented in source | Public GitHub channel; no unbacked contact form |
+| Accessibility foundations | Implemented in source | Semantic landmarks, skip link, labels, focus states, reduced-motion support |
+| Third-party runtime dependencies | None in source | Local CSS/JS only; no remote fonts, scripts, trackers, or CDN |
+| Browser/link testing | Pending | Not executed in a real browser |
 | GitHub Pages configuration | Not verified | Settings not inspected or changed |
 | Published deployment | Not verified | No successful Pages deployment evidence |
-| Browser/accessibility testing | Pending | Not executed on target browsers |
+
+### Website source paths
+
+- `index.html`
+- `pages/portfolio.html`
+- `pages/engineering.html`
+- `pages/company.html`
+- `pages/commercial.html`
+- `pages/contact.html`
+- `assets/css/site.css`
+- `assets/js/site.js`
+
+The site is static and can be previewed locally with Python's standard HTTP server. It does not require a frontend package manager or runtime framework.
 
 ## DT-SCOPE collector
 
@@ -24,30 +44,25 @@
 | Hosting boundary | Defined | Dyer-Tech-controlled hardware; no hosted telemetry/data plane |
 | Rust collector source | Committed | `services/dt-scope/src/main.rs` |
 | Event persistence | Implemented in source | SQLite WAL schema, indexes, idempotent event IDs |
-| Ingestion endpoint | Implemented in source | `POST /v1/events`, 1–50 events, 64 KiB request cap |
+| Ingestion endpoint | Implemented in source | `POST /v1/events`, bounded event batches |
 | Input controls | Implemented in source | Strict schema, event allowlist, path validation, bounded engagement |
 | Origin policy | Implemented in source | Exact configured Origin allowlist and CORS |
-| Referrer minimization | Implemented in source | Stores hostname only; discards full path/query |
-| Raw IP retention | Not implemented | Collector does not persist request IP |
+| Referrer minimization | Implemented in source | Stores hostname only |
 | Admin aggregate endpoint | Implemented in source | `GET /v1/admin/summary`, bearer-token hash check |
-| Retention | Implemented in source | Startup deletion with configured 7–730 day window |
-| Local verification script | Committed | `scripts/verify-dt-scope.ps1`; requires lockfile and offline dependency cache |
-| CI execution boundary | Updated | Workflow now targets self-hosted Windows ARM64 runner labels |
+| Local verification script | Committed | `scripts/verify-dt-scope.ps1` |
+| CI execution boundary | Updated | Workflow targets self-hosted Windows ARM64 runner labels |
 | Dyer-Tech runner registration | Pending | No registered self-hosted runner evidence |
-| Rust compile/test result | Unverified | Previous hosted run failed at formatting; compile/test steps were skipped |
-| Dependency lockfile | Missing at last inspection | Offline verification intentionally stops until controlled lock bootstrap |
+| Rust compile/test result | Unverified | Prior hosted run failed at formatting; compile/test steps were skipped |
+| Dependency lockfile | Missing at last source inspection | Offline verification intentionally stops until controlled lock bootstrap |
 | Browser telemetry integration | Not implemented | No collector endpoint deployed/configured |
-| Private dashboard | Not implemented | No admin UI in repository |
-| Local/remote replication | Not implemented | No replication protocol or conflict handling yet |
+| Private dashboard | Not implemented | No admin UI |
+| Replication and conflict resolution | Not implemented | No multi-node replication protocol |
 | Distributed rate limiting | Not implemented | Required before public exposure |
-| SSE/live stream | Not implemented | Current summary is HTTP polling only |
-| DYID authentication | Not implemented | Admin endpoint currently uses one server-side bearer token |
-| Backup/restore automation | Not implemented | Procedures documented; no verified backup job |
+| DYID authentication | Not implemented | Admin endpoint uses one server-side bearer token |
+| Backup/restore automation | Not implemented | No verified backup job |
 | Production deployment | Not performed | No host, DNS, TLS, or persistent-volume deployment evidence |
 
-## Dyer-Tech device architecture
-
-The approved target is a two-node deployment:
+## Approved Dyer-Tech device architecture
 
 - Primary: Samsung Galaxy Book Pro, Snapdragon ARM64, Windows 11.
 - Secondary: Samsung Galaxy A16, Android.
@@ -55,21 +70,20 @@ The approved target is a two-node deployment:
 - Runtime data, keys, telemetry, databases, and failover remain on Dyer-Tech-controlled systems.
 - No external cloud relay, cloud database, third-party telemetry, or hosted key custody.
 
-The architecture is approved; neither device has yet been enrolled, provisioned, or hardware-tested as a server node.
+Neither device has yet been enrolled, provisioned, or hardware-tested as a server node.
 
 ## Immediate release gates
 
-1. Register and validate the self-hosted Windows ARM64 runner on Dyer-Tech hardware.
-2. Perform a controlled dependency-lock bootstrap; review dependency licenses and source provenance, then cache/vendor dependencies for offline builds.
-3. Run format, compile, test, and Clippy checks on the Galaxy Book; record exact toolchain, commit, and results.
-4. Add the authenticated node protocol and platform-specific secure key storage.
-5. Implement the Android companion using Android foreground-service and power-management constraints.
-6. Implement adaptive path health checks, selection, failover, and reconnect reconciliation.
-7. Add encrypted replication, conflict detection, recovery checkpoints, and signed audit records.
-8. Add local backup/restore and prove recovery using fault-injection tests.
-9. Add TLS ingress, rate limiting, network segmentation, and private admin authentication before public telemetry exposure.
-10. Complete browser, Android, ARM64, security, privacy, load, outage, and restore tests.
+1. Validate every local page, asset, navigation route, and mobile layout in a browser.
+2. Run accessibility checks and cross-browser testing.
+3. Confirm GitHub Pages configuration and successful deployment.
+4. Register the self-hosted Windows ARM64 runner on Dyer-Tech hardware.
+5. Bootstrap and review the Rust dependency lock/cache for offline builds.
+6. Run format, compile, tests, and Clippy on the Galaxy Book and record results.
+7. Implement authenticated node identity, device communications, Android companion service, adaptive routing, failover, and reconciliation.
+8. Add encrypted replication, recovery checkpoints, signed audit records, and tested backup/restore.
+9. Complete collector ingress hardening, rate limiting, private admin authentication, and privacy review before public telemetry exposure.
 
-**Current classification:** public website source committed; DT-SCOPE collector source committed; local verification script committed; CI changed to self-hosted but runner not registered; collector compile/test status unverified; device architecture approved but not deployed; no live analytics collection; not production accepted.
+**Current classification:** multi-page website source committed; browser and deployment verification pending; DT-SCOPE collector source committed but compile/test status unverified; CI self-hosted runner not registered; dual-device architecture approved but not deployed; no live visitor analytics; not production accepted.
 
-A source commit proves source was committed. It does not prove compilation, tests, deployment, security certification, or operational readiness.
+A source commit proves source was committed. It does not prove browser compatibility, compilation, tests, deployment, security certification, or operational readiness.
