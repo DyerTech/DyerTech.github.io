@@ -16,7 +16,8 @@ The public website is a dependency-free, multi-page static site with dedicated n
 - **Trust center** — public security, privacy, vulnerability-handling, and assurance information.
 - **Release ledger** — public separation of source status, verification, deployment, and production acceptance.
 - **Engineering** — engineering doctrine, security boundaries, resilience, and release verification.
-- **Company** — purpose, portfolio structure, and ownership/provenance approach.
+- **Company** — purpose, portfolio structure, ownership/provenance approach, and a public founder profile for Matt Dyer.
+- **Contact** — direct founder email contact at matt.dyertech@gmail.com, GitHub, and safe inquiry guidance.
 - **Commercial** — potential licensing, integration, research, and engineering engagement pathways, plus a browser-local brief generator that does not transmit entered data.
 - **Contact** — official public channels and safe inquiry guidance.
 
@@ -59,7 +60,7 @@ Shared styling and behavior live in first-party local assets. The expanded disco
 
 - No third-party JavaScript, CSS framework, remote fonts, analytics trackers, or runtime CDN is loaded by the website.
 - No login, payment processing, public customer database, or contact form is presented without a verified backend.
-- Contact routes to the public Dyer-Tech GitHub organization; sensitive or confidential information must not be posted publicly.
+- Contact provides a direct `mailto:` link to the founder's public business email and a GitHub organization link. Email is not an encrypted vulnerability-reporting portal; sensitive or confidential information must not be sent.
 - Portfolio descriptions are high-level summaries and do not imply production deployment, certification, patent issuance, or general availability.
 
 ## DT-SCOPE
