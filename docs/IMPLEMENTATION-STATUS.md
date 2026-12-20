@@ -24,7 +24,7 @@
 | Company page | Implemented in source | Company purpose, portfolio boundaries, provenance approach |
 | Commercial page | Implemented in source | Licensing, integration, research, engineering engagement descriptions |
 | Contact page | Implemented in source | Public GitHub channel; no unbacked contact form |
-| Accessibility foundations | Implemented in source | Semantic landmarks, skip link, labels, focus states, reduced-motion support |
+| Accessibility foundations | Implemented in source | Semantic landmarks, skip link, labels, focus states, reduced-motion support |\n| Static website audit harness | Source committed | `scripts/verify-website.py`; dependency-free local link, asset, landmark, metadata, and runtime checks; execution pending
 | Third-party runtime dependencies | None in source | Local CSS/JS only; no remote fonts, scripts, trackers, or CDN |
 | Expanded browser/link testing | Pending | New navigation, profile, explorer, and brief-builder flows have not yet been executed in a real browser |
 | GitHub Pages configuration | Not verified | Settings not inspected or changed |
@@ -80,7 +80,7 @@ Neither device has yet been enrolled, provisioned, or hardware-tested as a serve
 
 ## Immediate release gates
 
-1. Validate every local page, asset, navigation route, profile link, filter, ecosystem inspector, and brief-builder action in a browser.
+1. Run `python scripts/verify-website.py` on the repository checkout; then validate every page, filter, ecosystem inspector, and brief-builder action in a real browser.
 2. Run accessibility checks and cross-browser testing.
 3. Confirm GitHub Pages configuration and successful deployment.
 4. Register the self-hosted Windows ARM64 runner on Dyer-Tech hardware.
