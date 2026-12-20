@@ -14,6 +14,7 @@
 | Innovation and IP center | Implemented in source | Provenance, hash integrity, signature, disclosure, and legal-evidence distinctions |
 | Trust center | Implemented in source | Public security and assurance principles with explicit non-certification statement |
 | Release ledger | Implemented in source | Public source/test/deployment/acceptance status separation |
+| Public asset register | Source committed | `pages/asset-register.html`; searchable public index of selected IP/platform records and GitHub repository states; restricted and unclassified material excluded |
 | Local engagement brief builder | Implemented in source | Browser-local form generates, copies, and downloads Markdown; no server submission
 | Navigation tabs | Implemented in source | Shared primary navigation with active-page indication |
 | Mobile navigation | Implemented in source | Accessible menu toggle and responsive navigation |
@@ -100,6 +101,6 @@ Neither device has yet been enrolled, provisioned, or hardware-tested as a serve
 8. Add encrypted replication, recovery checkpoints, signed audit records, and tested backup/restore.
 9. Complete collector ingress hardening, rate limiting, private admin authentication, and privacy review before public telemetry exposure.
 
-**Current classification:** expanded multi-page website source committed, including 12 system profiles, ecosystem explorer, innovation/IP center, trust center, release ledger, and local-only commercial brief builder; browser and deployment verification pending; DT-SCOPE collector source committed but compile/test status unverified; CI self-hosted runner not registered; dual-device architecture approved but not deployed; no live visitor analytics; not production accepted.
+**Current classification:** expanded multi-page website source committed, including 12 system profiles, public asset register, ecosystem explorer, innovation/IP center, trust center, release ledger, and local-only commercial brief builder; browser and deployment verification pending; DT-SCOPE collector source committed but compile/test status unverified; CI self-hosted runner not registered; dual-device architecture approved but not deployed; no live visitor analytics; not production accepted.
 
 A source commit proves source was committed. It does not prove browser compatibility, compilation, tests, deployment, security certification, or operational readiness.
