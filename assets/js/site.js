@@ -94,4 +94,17 @@ if(lifecycleButtons.length){
  lifecycleButtons.forEach(button=>button.addEventListener("click",()=>{const item=lifecycleData[button.dataset.lifecycle];if(!item)return;lifecycleButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(title)title.textContent=item.title;if(description)description.textContent=item.description;if(evidence)evidence.textContent=item.evidence;}));
 }
 
+
+const buyerPaths={
+ evaluate:{kicker:"TECHNOLOGY DISCOVERY",title:"Understand the system before the conversation.",description:"Review the public portfolio, compare system missions, and inspect each platform's stated scope and evidence boundaries.",next:"Explore the technology portfolio",href:"pages/portfolio.html",cta:"Explore the portfolio ↗"},
+ license:{kicker:"COMMERCIAL PATHWAY",title:"Explore whether a technology asset fits your use case.",description:"Start with the intended application, field of use, rights required, territory, timeline, and the evidence available for the selected asset.",next:"Review licensing and commercial pathways",href:"pages/commercial.html#licensing",cta:"Explore licensing ↗"},
+ integrate:{kicker:"ENGINEERING DISCUSSION",title:"Define the integration before connecting systems.",description:"Establish the business purpose, system boundaries, data ownership, interface requirements, security constraints, and acceptance criteria.",next:"Review integration engagement scope",href:"pages/commercial.html#integration",cta:"Discuss integration ↗"},
+ collaborate:{kicker:"RESEARCH & PARTNERSHIP",title:"Build collaboration around clear responsibilities.",description:"Identify the shared objective, background IP, expected contributions, data handling, publication boundaries, and measurable outcomes.",next:"Review partnership pathways",href:"pages/commercial.html#partnerships",cta:"Explore collaboration ↗"}
+};
+const buyerButtons=Array.from(document.querySelectorAll("[data-buyer-path]"));
+if(buyerButtons.length){
+ const kicker=document.querySelector("[data-buyer-kicker]"),title=document.querySelector("[data-buyer-title]"),description=document.querySelector("[data-buyer-description]"),next=document.querySelector("[data-buyer-next]"),cta=document.querySelector("[data-buyer-cta]");
+ buyerButtons.forEach(button=>button.addEventListener("click",()=>{const item=buyerPaths[button.dataset.buyerPath];if(!item)return;buyerButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(kicker)kicker.textContent=item.kicker;if(title)title.textContent=item.title;if(description)description.textContent=item.description;if(next)next.textContent=item.next;if(cta){cta.href=item.href;cta.textContent=item.cta;}}));
+}
+
 })();
