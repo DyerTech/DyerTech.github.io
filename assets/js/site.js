@@ -54,4 +54,13 @@ if(briefForm){
  const download=document.querySelector("[data-brief-download]");
  if(download)download.addEventListener("click",()=>{if(!output.value)output.value=build();const blob=new Blob([output.value],{type:"text/markdown;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dyer-tech-engagement-brief.md";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);if(status)status.textContent="Local Markdown file prepared for download.";});
 }
+
+const copyEmail=document.querySelector("[data-copy-email]");
+if(copyEmail)copyEmail.addEventListener("click",async()=>{
+ const address="matt.dyertech@gmail.com";
+ const status=document.querySelector("[data-email-status]");
+ try{await navigator.clipboard.writeText(address);if(status)status.textContent="Email address copied.";}
+ catch{const field=document.createElement("textarea");field.value=address;field.setAttribute("readonly","");field.style.position="absolute";field.style.left="-9999px";document.body.appendChild(field);field.select();const copied=document.execCommand("copy");field.remove();if(status)status.textContent=copied?"Email address copied.":"Clipboard access unavailable. Select the visible email address and copy it."; }
+});
+
 })();
