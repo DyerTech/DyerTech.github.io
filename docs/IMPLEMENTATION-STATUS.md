@@ -24,7 +24,7 @@
 | Engineering page | Implemented in source | Trust boundaries, resilience, cryptographic integrity, verification gates |
 | Company page | Implemented in source | Company purpose, portfolio boundaries, provenance approach, founder biography and leadership direction |
 | Founder profile | Implemented in source | Public professional biography for Matt Dyer; excludes unit identifiers and sensitive operational details |
-| Dedicated Founder & Leadership page | Implemented in source | `pages/founder.html`; founder-led representation, leadership principles, accountability model, and company direction; no unverified executive roles represented |
+| Dedicated Founder & Leadership page | Implemented in source | `pages/founder.html`; founder-led representation, leadership principles, accountability model, and company direction; no unverified executive roles represented |\n| Interactive leadership principle explorer | Implemented in source | Six selectable principles with accessible state and live detail/action panel; browser-local only |\n| Leadership decision lab | Implemented in source | Four selectable scenarios with decision checks and explicit non-operational boundary |\n| Engineering evidence lifecycle explorer | Implemented in source | Six selectable maturity gates with evidence definitions; does not report project progress |
 | Direct email contact | Implemented in source | `mailto:matt.dyertech@gmail.com`, copy-email interaction, safe inquiry guidance |
 | Homepage founder entry point | Implemented in source | Links directly to the founder section on the Company page |
 | Commercial page | Implemented in source | Licensing, integration, research, engineering engagement descriptions |
