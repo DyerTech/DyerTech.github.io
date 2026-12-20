@@ -18,7 +18,7 @@
 | Local engagement brief builder | Implemented in source | Browser-local form generates, copies, and downloads Markdown; no server submission
 | Navigation tabs | Implemented in source | Shared primary navigation with active-page indication |
 | Mobile navigation | Implemented in source | Accessible menu toggle and responsive navigation |
-| Shared design system | Source committed | `assets/css/site.css` |
+| Next-generation homepage visual experience | Implemented in source | Custom SVG architecture visualization, animated orbital system, responsive command-style hero, expandable capability panels; illustrative only, not live telemetry |\n| Shared design system | Source committed | `assets/css/site.css` |
 | Shared interaction layer | Source committed | `assets/js/site.js` |
 | Portfolio directory | Implemented in source | Search, category filters, live result count, empty state |
 | Engineering page | Implemented in source | Trust boundaries, resilience, cryptographic integrity, verification gates |
