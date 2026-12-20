@@ -51,6 +51,59 @@
 <article class="card"><div class="glyph">F</div><h3>Long-term stewardship</h3><p>Maintain source history, technical records, ownership evidence, and responsible disclosure practices as the portfolio develops.</p></article>
 </div>
 </div></section>
+<section class="section alt" aria-labelledby="principle-lab-title"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Interactive leadership framework</div><h2 id="principle-lab-title">Explore the principles in practice.</h2></div><p>Select a principle to see the leadership behavior it is intended to shape. These are operating commitments, not claims of audited outcomes.</p></div>
+<div class="principle-lab">
+<div class="principle-controls" role="group" aria-label="Select a leadership principle">
+<button class="principle-button" type="button" data-principle aria-pressed="true" data-title="Duty & service" data-detail="Start with the people and mission affected by a system. Evaluate reliability, safety, accessibility, and recovery from the perspective of those who depend on the outcome." data-action="Define who is served, what failure would mean for them, and how the system will protect continuity.">01 · Duty & service</button>
+<button class="principle-button" type="button" data-principle aria-pressed="false" data-title="Integrity & evidence" data-detail="Make the evidence visible. Distinguish an idea, a written specification, committed source, passing tests, deployment, and independently verified production operation." data-action="Attach an evidence record to every material status claim; do not promote a milestone without its supporting artifact.">02 · Integrity & evidence</button>
+<button class="principle-button" type="button" data-principle aria-pressed="false" data-title="Personal responsibility" data-detail="Assign clear ownership for decisions, defects, risks, and corrective action. A responsibility is not closed merely because it has been acknowledged." data-action="Record the decision owner, risk, mitigation, due condition, and verification required to close the issue.">03 · Responsibility</button>
+<button class="principle-button" type="button" data-principle aria-pressed="false" data-title="Independent thinking" data-detail="Understand system boundaries and dependencies before integrating. Prefer explicit contracts and controlled interfaces over hidden coupling." data-action="Document the interface, trust boundary, data exchanged, failure behavior, and revocation path before enabling an integration.">04 · Independence</button>
+<button class="principle-button" type="button" data-principle aria-pressed="false" data-title="Resilience & recovery" data-detail="Assume interruption can occur. Design for degraded operation, containment, restoration, and validation after recovery." data-action="Define failure modes, safe states, recovery objectives, backup evidence, and repeatable restoration tests.">05 · Resilience</button>
+<button class="principle-button" type="button" data-principle aria-pressed="false" data-title="Long-term stewardship" data-detail="Preserve the records needed to maintain, transfer, license, audit, and responsibly disclose the work over time." data-action="Maintain version history, provenance records, dependency inventories, release notes, and ownership documentation.">06 · Stewardship</button>
+</div>
+<article class="card principle-inspector" aria-live="polite" aria-atomic="true">
+<div class="kicker">Selected leadership principle</div><h3 data-principle-title>Duty & service</h3>
+<p data-principle-detail>Start with the people and mission affected by a system. Evaluate reliability, safety, accessibility, and recovery from the perspective of those who depend on the outcome.</p>
+<div class="notice"><strong>Practical application</strong><p data-principle-action>Define who is served, what failure would mean for them, and how the system will protect continuity.</p></div>
+</article>
+</div>
+</div></section>
+<section class="section" aria-labelledby="decision-lab-title"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Leadership decision lab</div><h2 id="decision-lab-title">Test the decision, not the slogan.</h2></div><p>Choose a realistic engineering situation to reveal the decision checks that should precede action. This is a static educational tool; it does not authorize or execute operational changes.</p></div>
+<div class="decision-lab">
+<div class="decision-options" role="group" aria-label="Choose a leadership scenario">
+<button class="decision-button" type="button" data-decision="release" aria-pressed="true">A release is not fully verified</button>
+<button class="decision-button" type="button" data-decision="incident" aria-pressed="false">A security incident is suspected</button>
+<button class="decision-button" type="button" data-decision="integration" aria-pressed="false">A partner requests integration</button>
+<button class="decision-button" type="button" data-decision="recovery" aria-pressed="false">A critical service must recover</button>
+</div>
+<article class="card decision-result" aria-live="polite" aria-atomic="true">
+<div class="kicker">Decision protocol</div><h3 data-decision-title>Release is not fully verified</h3>
+<p data-decision-summary>Do not represent the release as production-ready. Identify the missing evidence and keep the release gate closed until required checks pass.</p>
+<ol data-decision-steps><li>Identify the exact unverified requirement.</li><li>Assign an owner and define a reproducible test.</li><li>Record results and residual risk before approving release.</li></ol>
+<p class="fine" data-decision-boundary>This tool provides decision guidance only. It is not a live release-control system.</p>
+</article>
+</div>
+</div></section>
+<section class="section alt" aria-labelledby="delivery-lifecycle-title"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Evidence lifecycle explorer</div><h2 id="delivery-lifecycle-title">Six gates. No assumed progress.</h2></div><p>Select a gate to understand what evidence should exist before a system is described at that maturity level. The sequence is a standard, not a live project-status report.</p></div>
+<div class="lifecycle">
+<div class="lifecycle-steps" role="group" aria-label="Select an engineering evidence gate">
+<button type="button" class="lifecycle-step" data-lifecycle="concept" aria-pressed="true"><span>01</span>Concept</button>
+<button type="button" class="lifecycle-step" data-lifecycle="spec" aria-pressed="false"><span>02</span>Specification</button>
+<button type="button" class="lifecycle-step" data-lifecycle="source" aria-pressed="false"><span>03</span>Source implemented</button>
+<button type="button" class="lifecycle-step" data-lifecycle="tested" aria-pressed="false"><span>04</span>Verified</button>
+<button type="button" class="lifecycle-step" data-lifecycle="deployed" aria-pressed="false"><span>05</span>Deployed</button>
+<button type="button" class="lifecycle-step" data-lifecycle="accepted" aria-pressed="false"><span>06</span>Production accepted</button>
+</div>
+<article class="card lifecycle-detail" aria-live="polite" aria-atomic="true">
+<div class="kicker">Evidence requirement</div><h3 data-lifecycle-title>01 · Concept</h3>
+<p data-lifecycle-description>An identified problem, intended users, proposed outcome, and initial feasibility questions. A concept is not a technical specification or implemented product.</p>
+<p class="fine" data-lifecycle-evidence>Evidence examples: dated concept record, problem statement, scope boundary, and initial risk notes.</p>
+</article>
+</div>
+</div></section>
 <section class="section"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Company direction</div><h2>From independent concepts to verified systems.</h2></div><p>The objective is disciplined progression—not claims of completion ahead of evidence.</p></div>
 <div class="grid two">
