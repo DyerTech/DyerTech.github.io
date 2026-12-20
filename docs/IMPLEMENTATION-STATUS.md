@@ -23,7 +23,7 @@
 | Portfolio directory | Implemented in source | Search, category filters, live result count, empty state |
 | Engineering page | Implemented in source | Trust boundaries, resilience, cryptographic integrity, verification gates |
 | Company page | Implemented in source | Company purpose, portfolio boundaries, provenance approach, founder biography and leadership direction |
-| Founder profile | Implemented in source | Public professional biography for Matt Dyer; excludes unit identifiers and sensitive operational details |
+| Founder profile | Implemented in source | Public professional biography for Matt Dyer; excludes unit identifiers and sensitive operational details |\n| Dedicated Founder & Leadership page | Implemented in source | `pages/founder.html`; founder-led representation, leadership principles, accountability model, and company direction; no unverified executive roles represented |
 | Direct email contact | Implemented in source | `mailto:matt.dyertech@gmail.com`, copy-email interaction, safe inquiry guidance |
 | Homepage founder entry point | Implemented in source | Links directly to the founder section on the Company page |
 | Commercial page | Implemented in source | Licensing, integration, research, engineering engagement descriptions |
@@ -40,7 +40,7 @@
 - `index.html`
 - `pages/portfolio.html`
 - `pages/engineering.html`
-- `pages/company.html`
+- `pages/company.html`\n- `pages/founder.html`
 - `pages/commercial.html`
 - `pages/contact.html`
 - `pages/ecosystem.html`
