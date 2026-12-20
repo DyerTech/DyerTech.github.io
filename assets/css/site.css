@@ -87,3 +87,44 @@ body{background-color:#050a12;background-image:radial-gradient(ellipse at 78% 0%
 @media(max-width:1000px){.hero-layout{grid-template-columns:1fr;gap:30px}.hero-copy{max-width:850px}.hero-visual{max-width:650px;width:100%;margin:0 auto}.hero-command{padding-top:62px}.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.signal-heading{align-items:flex-start;flex-direction:column;gap:13px}}
 @media(max-width:650px){.hero-command{padding:52px 0 48px;min-height:0}.hero-command h1{font-size:clamp(45px,13vw,64px)}.hero-command .lead{font-size:14px}.hero-command .hero-stats{margin-top:34px}.hero-visual{padding:13px 12px 10px;border-radius:18px}.orbit-stage{height:330px}.network-lines{width:min(100%,340px)}.orbit-a{width:205px;height:205px}.orbit-b{width:275px;height:275px}.orbit-c{width:320px;height:320px}.orbit-label{font-size:6px;padding:5px 6px;gap:4px}.label-governance{top:5%;left:34%}.label-intelligence{top:22%;right:-2%}.label-security{right:-2%;bottom:20%}.label-infrastructure{bottom:4%;left:24%}.label-adaptive{left:-2%;top:48%}.visual-topline,.visual-foot{font-size:6px;letter-spacing:.08em}.capability-grid{grid-template-columns:1fr}.capability-card summary{min-height:150px}.signal-section{padding:42px 0 52px}}
 @media(prefers-reduced-motion:reduce){.topline,.pulse-dot,.orbit-a,.orbit-b{animation:none!important}}
+
+/* Customer discovery, conversion, and commercial confidence layer */
+.buyer-path-section{background:radial-gradient(ellipse at 85% 45%,#1b3b5529,transparent 42%),linear-gradient(180deg,#08121e,#0a1522)}
+.buyer-path-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:16px;align-items:stretch}
+.buyer-path-options{display:grid;gap:9px}
+.buyer-path-option{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;text-align:left;padding:15px 17px;border:1px solid #2b4359;border-radius:14px;background:linear-gradient(120deg,#0d1b2a,#0a1420);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.buyer-path-option>span{grid-row:span 2;color:#6be8f2;font-size:10px;font-weight:850;letter-spacing:.1em;padding-top:2px}
+.buyer-path-option strong{font-size:13px}.buyer-path-option small{color:#8fa6ba;font-size:10px}
+.buyer-path-option:hover,.buyer-path-option[aria-pressed=true]{border-color:#5bc6d9;background:linear-gradient(120deg,#123347,#101e32);transform:translateX(3px)}
+.buyer-path-result{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:310px;padding:clamp(24px,4vw,42px);border:1px solid #3b6178;border-radius:20px;background:radial-gradient(circle at 100% 0,#2c648044,transparent 48%),linear-gradient(145deg,#11283b,#0a1421);box-shadow:0 22px 65px #0004}
+.buyer-path-result h3{max-width:570px;font-size:clamp(24px,3.2vw,36px);line-height:1.14;letter-spacing:-.04em;margin:13px 0}
+.buyer-path-result>p{max-width:560px;color:#a6bacd;font-size:13px;line-height:1.8}
+.buyer-path-next{display:grid;gap:4px;padding:13px 16px;margin:10px 0 20px;border-left:2px solid var(--cyan);background:#07152299}
+.buyer-path-next span{font-size:8px;color:#7397af;font-weight:850;letter-spacing:.14em}.buyer-path-next strong{font-size:12px;color:#dff7fc}
+.buyer-path-note{font-size:9px!important;color:#728ba2!important;margin:14px 0 0!important}
+.proof-section{background:linear-gradient(180deg,#07101b,#091522)}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.proof-card{display:flex;flex-direction:column;min-height:230px;padding:20px;border:1px solid #29445a;border-radius:16px;background:linear-gradient(145deg,#102033,#09131f);transition:transform .2s,border-color .2s,box-shadow .2s}
+.proof-card:hover{transform:translateY(-3px);border-color:#5b9cb0;box-shadow:0 15px 36px #0005}
+.proof-index{font-size:8px;font-weight:850;letter-spacing:.14em;color:#6de2ed}
+.proof-card h3{font-size:17px;line-height:1.25;margin:22px 0 8px}.proof-card p{color:#96acc0;font-size:11px;line-height:1.75;margin:0 0 18px}
+.proof-card>span:last-child{margin-top:auto;color:#75dce9;font-size:10px;font-weight:850;letter-spacing:.04em}
+.conversion-band{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-top:28px;padding:28px;border:1px solid #3a6178;border-radius:18px;background:linear-gradient(110deg,#12334a,#101d32 68%,#171b38);box-shadow:0 18px 48px #0003}
+.conversion-band h3{font-size:clamp(20px,3vw,27px);margin:8px 0 5px}.conversion-band p{font-size:12px;color:#a1b7c9;margin:0;max-width:570px}
+.conversion-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.commercial-method{padding-top:35px}
+.commercial-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.commercial-step{padding:19px;border:1px solid #2a4359;border-radius:15px;background:linear-gradient(145deg,#102033,#0a1420)}
+.commercial-step>span{font-size:8px;font-weight:850;letter-spacing:.14em;color:#6de2ed}
+.commercial-step h3{font-size:16px;line-height:1.25;margin:17px 0 8px}
+.commercial-step p,.commercial-step li{font-size:10px;line-height:1.75;color:#9bb0c3}
+.commercial-step ul{padding-left:17px;margin:13px 0 0}
+.faq-stack{display:grid;gap:9px}
+.faq-item{border:1px solid #2b4359;border-radius:13px;background:linear-gradient(120deg,#0e1c2b,#09131f);padding:0 18px}
+.faq-item summary{cursor:pointer;list-style:none;padding:17px 28px 17px 0;font-size:13px;font-weight:750;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:0;top:13px;color:var(--cyan);font-size:20px}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{margin:0;padding:0 0 17px;color:#9eb3c6;font-size:11px;line-height:1.8;max-width:900px}
+@media(max-width:1000px){.proof-grid,.commercial-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.buyer-path-layout{grid-template-columns:1fr}.buyer-path-result{min-height:0}.proof-grid,.commercial-steps{grid-template-columns:1fr}.conversion-band{align-items:stretch;flex-direction:column}.conversion-actions{justify-content:flex-start}.conversion-actions .btn{flex:1}.buyer-path-option:hover,.buyer-path-option[aria-pressed=true]{transform:none}}
