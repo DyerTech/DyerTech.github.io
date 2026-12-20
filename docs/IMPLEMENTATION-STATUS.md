@@ -24,7 +24,8 @@
 | Company page | Implemented in source | Company purpose, portfolio boundaries, provenance approach |
 | Commercial page | Implemented in source | Licensing, integration, research, engineering engagement descriptions |
 | Contact page | Implemented in source | Public GitHub channel; no unbacked contact form |
-| Accessibility foundations | Implemented in source | Semantic landmarks, skip link, labels, focus states, reduced-motion support |\n| Static website audit harness | Source committed | `scripts/verify-website.py`; dependency-free local link, asset, landmark, metadata, and runtime checks; execution pending
+| Accessibility foundations | Implemented in source | Semantic landmarks, skip link, labels, focus states, reduced-motion support |
+| Static website audit harness | Source committed | `scripts/verify-website.py`; dependency-free local link, asset, landmark, metadata, and runtime checks; execution pending
 | Third-party runtime dependencies | None in source | Local CSS/JS only; no remote fonts, scripts, trackers, or CDN |
 | Expanded browser/link testing | Pending | New navigation, profile, explorer, and brief-builder flows have not yet been executed in a real browser |
 | GitHub Pages configuration | Not verified | Settings not inspected or changed |
