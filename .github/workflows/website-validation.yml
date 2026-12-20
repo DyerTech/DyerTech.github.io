@@ -1,0 +1,41 @@
+name: Website Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "assets/css/**"
+      - "assets/js/**"
+      - "scripts/verify-website.py"
+      - ".github/workflows/website-validation.yml"
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "assets/css/**"
+      - "assets/js/**"
+      - "scripts/verify-website.py"
+      - ".github/workflows/website-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-validation:
+    name: Static website integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run website integrity audit
+        run: python scripts/verify-website.py
