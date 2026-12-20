@@ -4,3 +4,5 @@
 @media(max-width:1050px){.main-nav a,.nav-menu>summary{padding:8px 9px;font-size:11px}.header-row{gap:12px}.brand{font-size:12px}.header-action{display:none}}
 @media(max-width:900px){.ecosystem-layout{grid-template-columns:1fr}.eco-inspector{position:static}.ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.main-nav{gap:3px}.nav-menu{width:100%}.nav-menu>summary{padding:12px}.nav-panel{position:static;box-shadow:none;margin:3px 0 7px 10px;min-width:0}.ecosystem-grid,.brief-builder{grid-template-columns:1fr}.brief-field.full{grid-column:auto}}
+
+.empty:not([hidden]){display:block}
