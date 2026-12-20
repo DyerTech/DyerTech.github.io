@@ -24,3 +24,66 @@
 .lifecycle-step span{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #315b70;border-radius:8px;color:var(--cyan);font-size:10px}
 @media(max-width:700px){.principle-lab,.decision-lab,.lifecycle{grid-template-columns:1fr}.principle-inspector,.decision-result,.lifecycle-detail{min-height:0}}
 @media(prefers-reduced-motion:reduce){.principle-button,.decision-button,.lifecycle-step{transition:none}}
+
+/* Dyer-Tech next-generation visual system — homepage experience */
+:root{--cyan:#6be8f2;--blue:#91a8ff;--violet:#a99bff;--line:#263c54;--max:1280px}
+body{background-color:#050a12;background-image:radial-gradient(ellipse at 78% 0%,#18324b66,transparent 36%),radial-gradient(ellipse at 5% 34%,#102b3a44,transparent 32%),linear-gradient(180deg,#060c15,#070d17 58%,#050a12)}
+.topline{height:3px;background:linear-gradient(90deg,#55e4ee 0%,#6c9bff 48%,#a18bff 78%,#55e4ee 100%);background-size:200% 100%;animation:toplineFlow 9s linear infinite}
+.site-header{background:rgba(5,10,18,.82);border-bottom-color:#29445a99;backdrop-filter:blur(22px) saturate(150%)}
+.brand-mark{border-radius:12px;box-shadow:0 0 24px #54e5f322,inset 0 0 14px #54e5f31b}
+.main-nav a,.nav-menu>summary{font-size:11px;letter-spacing:.035em}
+.header-action{background:linear-gradient(120deg,#12384a,#182b4c);border-color:#4b91a7}
+.hero-command{padding:76px 0 68px;min-height:690px;display:flex;align-items:center;isolation:isolate}
+.hero-command:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.22;background-image:linear-gradient(#47728c22 1px,transparent 1px),linear-gradient(90deg,#47728c22 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 85%)}
+.hero-command:after{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-170px;top:-100px;border-radius:50%;border:1px solid #64ddea17;box-shadow:0 0 0 1px #64ddea08,0 0 0 75px #64ddea08,0 0 0 150px #64ddea05,0 0 100px #4d9de51b}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(400px,.95fr);gap:42px;align-items:center}
+.hero-copy{position:relative;z-index:2}
+.hero-kicker{display:flex;align-items:center;gap:9px;margin:23px 0 0;color:#8ba9c2;font-size:9px;font-weight:850;letter-spacing:.16em}
+.pulse-dot,.visual-state i{width:7px;height:7px;border-radius:50%;background:#67e9d0;box-shadow:0 0 13px #67e9d0;display:inline-block}
+.pulse-dot{animation:dotPulse 2.5s ease-in-out infinite}
+.hero-command h1{font-size:clamp(49px,6.5vw,82px);max-width:730px;margin:18px 0 20px;letter-spacing:-.065em}
+.hero-command .lead{font-size:15px;max-width:620px;color:#a8bbce}
+.hero-command .hero-stats{max-width:760px;margin-top:50px;gap:18px}
+.hero-command .stat{border-top-color:#36516a}
+.hero-visual{position:relative;min-width:0;border:1px solid #35566c88;border-radius:24px;padding:16px 18px 13px;background:linear-gradient(145deg,#0c1b2bdc,#08111deF 72%);box-shadow:0 25px 90px #0008,0 0 65px #3ba9c31a,inset 0 1px #a8f6ff12;overflow:hidden}
+.hero-visual:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#5de7f20a,transparent 34%,#8d9eff0a 72%,transparent)}
+.visual-topline,.visual-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#7f9ab3;font-size:8px;font-weight:850;letter-spacing:.15em}
+.visual-state{display:flex;align-items:center;gap:7px;color:#a7c4d6}
+.visual-state i{width:5px;height:5px}
+.orbit-stage{height:430px;position:relative;display:grid;place-items:center;isolation:isolate}
+.orbit{position:absolute;left:50%;top:50%;border:1px solid #5fd7e52c;border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg)}
+.orbit-a{width:260px;height:260px;border-style:dashed;animation:orbitSpin 38s linear infinite}
+.orbit-b{width:345px;height:345px;border-color:#8b9fff33;transform:translate(-50%,-50%) rotate(47deg);animation:orbitSpin 52s linear infinite reverse}
+.orbit-c{width:410px;height:410px;border-color:#60d8e51b;transform:translate(-50%,-50%) rotate(12deg)}
+.network-lines{position:relative;width:min(100%,430px);height:auto;z-index:1;overflow:visible;filter:drop-shadow(0 0 14px #56dce522)}
+.orbit-label{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #34536a;border-radius:8px;background:#091522eF;box-shadow:0 8px 25px #0005;color:#9eb7cb;font-size:8px;font-weight:850;letter-spacing:.09em;white-space:nowrap}
+.orbit-label b{color:#6be8f2;font-size:8px}
+.label-governance{top:7%;left:39%}.label-intelligence{top:22%;right:0}.label-security{right:1%;bottom:24%}.label-infrastructure{bottom:7%;left:31%}.label-adaptive{left:0;top:48%}
+.visual-foot{padding-top:12px;border-top:1px solid #294158;color:#65849f;font-size:7px}
+.signal-section{position:relative;padding:50px 0 75px;border-top:1px solid #21384c;border-bottom:1px solid #1b3044;background:linear-gradient(180deg,#0a1522d9,#08111b)}
+.signal-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:26px}
+.signal-heading h2{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-.045em;margin:10px 0 0}
+.signal-heading>p{max-width:440px;color:#8fa5ba;font-size:12px;line-height:1.8;margin:0}
+.capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.capability-card{min-width:0;border:1px solid #2a4259;border-radius:16px;background:linear-gradient(145deg,#112236,#0a1420);overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.capability-card:hover,.capability-card[open]{border-color:#4d8ca2;box-shadow:0 12px 34px #0004,0 0 28px #54d9e30b;transform:translateY(-2px)}
+.capability-card summary{list-style:none;cursor:pointer;min-height:180px;padding:17px;display:flex;flex-direction:column;align-items:flex-start}
+.capability-card summary::-webkit-details-marker{display:none}
+.cap-number{color:#6f91aa;font-size:8px;font-weight:850;letter-spacing:.15em}
+.cap-icon{display:grid;place-items:center;width:38px;height:38px;margin:17px 0 13px;border:1px solid #37647b;border-radius:11px;background:#102c3c;color:#7be7f0;font-size:21px}
+.capability-card strong{font-size:15px;color:#e8f5fc}
+.capability-card small{margin-top:5px;color:#8da7bc;font-size:9px;line-height:1.5}
+.cap-detail{padding:0 17px 18px;color:#a7bdcf;font-size:11px;line-height:1.75}
+.capability-card[open] .cap-icon{box-shadow:0 0 22px #5de7f21c}
+.card,.project-card{background:linear-gradient(145deg,#102033f2,#09131ff5);border-color:#263f56}
+.card:hover,.project-card:hover{border-color:#4d879f;box-shadow:0 15px 40px #0004}
+.btn{transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.btn.primary{background:linear-gradient(115deg,#17677c,#315c9c 72%,#4e5596);box-shadow:0 8px 28px #236c8c3b}
+.btn.primary:hover{box-shadow:0 12px 34px #3d9bbf55}
+.footer{background:#050a12}
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes dotPulse{0%,100%{opacity:.65;box-shadow:0 0 6px #67e9d0}50%{opacity:1;box-shadow:0 0 16px #67e9d0}}
+@keyframes toplineFlow{to{background-position:200% 0}}
+@media(max-width:1000px){.hero-layout{grid-template-columns:1fr;gap:30px}.hero-copy{max-width:850px}.hero-visual{max-width:650px;width:100%;margin:0 auto}.hero-command{padding-top:62px}.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.signal-heading{align-items:flex-start;flex-direction:column;gap:13px}}
+@media(max-width:650px){.hero-command{padding:52px 0 48px;min-height:0}.hero-command h1{font-size:clamp(45px,13vw,64px)}.hero-command .lead{font-size:14px}.hero-command .hero-stats{margin-top:34px}.hero-visual{padding:13px 12px 10px;border-radius:18px}.orbit-stage{height:330px}.network-lines{width:min(100%,340px)}.orbit-a{width:205px;height:205px}.orbit-b{width:275px;height:275px}.orbit-c{width:320px;height:320px}.orbit-label{font-size:6px;padding:5px 6px;gap:4px}.label-governance{top:5%;left:34%}.label-intelligence{top:22%;right:-2%}.label-security{right:-2%;bottom:20%}.label-infrastructure{bottom:4%;left:24%}.label-adaptive{left:-2%;top:48%}.visual-topline,.visual-foot{font-size:6px;letter-spacing:.08em}.capability-grid{grid-template-columns:1fr}.capability-card summary{min-height:150px}.signal-section{padding:42px 0 52px}}
+@media(prefers-reduced-motion:reduce){.topline,.pulse-dot,.orbit-a,.orbit-b{animation:none!important}}
