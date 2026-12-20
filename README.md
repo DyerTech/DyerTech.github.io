@@ -17,7 +17,8 @@ The public website is a dependency-free, multi-page static site with dedicated n
 - **Trust center** — public security, privacy, vulnerability-handling, and assurance information.
 - **Release ledger** — public separation of source status, verification, deployment, and production acceptance.
 - **Engineering** — engineering doctrine, security boundaries, resilience, and release verification.
-- **Company** — purpose, portfolio structure, and ownership/provenance approach.\n- **Founder & Leadership** — dedicated public profile for Matt Dyer, founder-led governance representation, leadership principles, and company direction.
+- **Company** — purpose, portfolio structure, and ownership/provenance approach.
+- **Founder & Leadership** — dedicated public profile for Matt Dyer, founder-led governance representation, leadership principles, and company direction.
 - **Contact** — direct founder email contact at matt.dyertech@gmail.com, GitHub, and safe inquiry guidance.
 - **Commercial** — potential licensing, integration, research, and engineering engagement pathways, plus a browser-local brief generator that does not transmit entered data.
 - **Contact** — official public channels and safe inquiry guidance.
