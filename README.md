@@ -10,7 +10,7 @@ Official public-facing corporate website for Dyer-Tech.
 The public website is a dependency-free, multi-page static site with dedicated navigation tabs and separate page documents:
 
 - **Home** — company introduction and primary navigation.
-- **Portfolio** — searchable, filterable directory with individual public scope profiles for 12 selected initiatives.
+- **Portfolio** — searchable, filterable directory with individual public scope profiles for 12 selected initiatives, each with a direct commercial discovery path.
 - **Public asset register** — searchable inventory of 48 selected platform/IP records and 16 GitHub repository records, with evidence-level distinctions and disclosure controls.
 - **Ecosystem** — interactive domain explorer that explicitly distinguishes portfolio taxonomy from verified technical dependencies.
 - **Innovation & IP** — provenance, integrity, disclosure, and ownership-evidence framework.
@@ -29,6 +29,9 @@ The homepage now combines a custom next-generation visual direction with custome
 ```text
 /
 ├── index.html
+├── favicon.svg
+├── robots.txt
+├── sitemap.xml
 ├── assets/
 │   ├── css/site.css
 │   └── js/site.js
@@ -57,6 +60,10 @@ The homepage now combines a custom next-generation visual direction with custome
 └── .github/workflows/
     └── dt-scope-ci.yml
 ```
+
+## Discovery and search
+
+The root includes a crawler policy and XML sitemap covering the public homepage, core company pages, and 12 system profiles. Homepage Organization structured data and Open Graph metadata support search and social previews. The Dyer-Tech SVG favicon is used on the primary entry and conversion pages.
 
 ## Runtime and privacy
 
