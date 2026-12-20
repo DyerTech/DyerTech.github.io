@@ -20,6 +20,7 @@ REQUIRED_PAGES = [
     "pages/innovation.html",
     "pages/trust.html",
     "pages/releases.html",
+    "pages/asset-register.html",
 ]
 SYSTEMS = [
     "dyergov", "dyerland", "dyervault", "dybridge", "sovereign-guardian",
