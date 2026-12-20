@@ -47,6 +47,7 @@
 - `pages/innovation.html`
 - `pages/trust.html`
 - `pages/releases.html`
+- `pages/asset-register.html`
 - `pages/systems/*.html` — 12 public scope profiles
 - `assets/css/site.css`
 - `assets/js/site.js`
