@@ -35,14 +35,20 @@ Shared styling and behavior live in first-party local assets. The expanded disco
 │   ├── engineering.html
 │   ├── company.html
 │   ├── commercial.html
-│   └── contact.html
+│   ├── contact.html
+│   ├── ecosystem.html
+│   ├── innovation.html
+│   ├── trust.html
+│   ├── releases.html
+│   └── systems/ (12 individual public scope profiles)
 ├── .nojekyll
 ├── README.md
 ├── SECURITY.md
 ├── docs/
 │   └── IMPLEMENTATION-STATUS.md
 ├── scripts/
-│   ├── verify-dt-scope.ps1\n│   └── verify-website.py
+│   ├── verify-dt-scope.ps1
+│   └── verify-website.py
 ├── services/
 │   └── dt-scope/
 └── .github/workflows/
