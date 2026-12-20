@@ -8,7 +8,13 @@
 
 | Workstream | State | Evidence |
 |---|---|---|
-| Dedicated page architecture | Source committed | Root homepage plus five independent HTML pages under `pages/` |
+| Dedicated page architecture | Source committed | Root homepage plus expanded independent pages under `pages/` |
+| Individual system profiles | Implemented in source | 12 public profile pages under `pages/systems/`; three explicitly marked scope pending |
+| Ecosystem explorer | Implemented in source | Searchable/filterable domain nodes with a selected-system inspector; taxonomy only, not a dependency assertion |
+| Innovation and IP center | Implemented in source | Provenance, hash integrity, signature, disclosure, and legal-evidence distinctions |
+| Trust center | Implemented in source | Public security and assurance principles with explicit non-certification statement |
+| Release ledger | Implemented in source | Public source/test/deployment/acceptance status separation |
+| Local engagement brief builder | Implemented in source | Browser-local form generates, copies, and downloads Markdown; no server submission
 | Navigation tabs | Implemented in source | Shared primary navigation with active-page indication |
 | Mobile navigation | Implemented in source | Accessible menu toggle and responsive navigation |
 | Shared design system | Source committed | `assets/css/site.css` |
@@ -20,7 +26,7 @@
 | Contact page | Implemented in source | Public GitHub channel; no unbacked contact form |
 | Accessibility foundations | Implemented in source | Semantic landmarks, skip link, labels, focus states, reduced-motion support |
 | Third-party runtime dependencies | None in source | Local CSS/JS only; no remote fonts, scripts, trackers, or CDN |
-| Browser/link testing | Pending | Not executed in a real browser |
+| Expanded browser/link testing | Pending | New navigation, profile, explorer, and brief-builder flows have not yet been executed in a real browser |
 | GitHub Pages configuration | Not verified | Settings not inspected or changed |
 | Published deployment | Not verified | No successful Pages deployment evidence |
 
@@ -74,7 +80,7 @@ Neither device has yet been enrolled, provisioned, or hardware-tested as a serve
 
 ## Immediate release gates
 
-1. Validate every local page, asset, navigation route, and mobile layout in a browser.
+1. Validate every local page, asset, navigation route, profile link, filter, ecosystem inspector, and brief-builder action in a browser.
 2. Run accessibility checks and cross-browser testing.
 3. Confirm GitHub Pages configuration and successful deployment.
 4. Register the self-hosted Windows ARM64 runner on Dyer-Tech hardware.
@@ -84,6 +90,6 @@ Neither device has yet been enrolled, provisioned, or hardware-tested as a serve
 8. Add encrypted replication, recovery checkpoints, signed audit records, and tested backup/restore.
 9. Complete collector ingress hardening, rate limiting, private admin authentication, and privacy review before public telemetry exposure.
 
-**Current classification:** multi-page website source committed; browser and deployment verification pending; DT-SCOPE collector source committed but compile/test status unverified; CI self-hosted runner not registered; dual-device architecture approved but not deployed; no live visitor analytics; not production accepted.
+**Current classification:** expanded multi-page website source committed, including 12 system profiles, ecosystem explorer, innovation/IP center, trust center, release ledger, and local-only commercial brief builder; browser and deployment verification pending; DT-SCOPE collector source committed but compile/test status unverified; CI self-hosted runner not registered; dual-device architecture approved but not deployed; no live visitor analytics; not production accepted.
 
 A source commit proves source was committed. It does not prove browser compatibility, compilation, tests, deployment, security certification, or operational readiness.
