@@ -21,9 +21,12 @@
 | Shared interaction layer | Source committed | `assets/js/site.js` |
 | Portfolio directory | Implemented in source | Search, category filters, live result count, empty state |
 | Engineering page | Implemented in source | Trust boundaries, resilience, cryptographic integrity, verification gates |
-| Company page | Implemented in source | Company purpose, portfolio boundaries, provenance approach |
+| Company page | Implemented in source | Company purpose, portfolio boundaries, provenance approach, founder biography and leadership direction |
+| Founder profile | Implemented in source | Public professional biography for Matt Dyer; excludes unit identifiers and sensitive operational details |
+| Direct email contact | Implemented in source | `mailto:matt.dyertech@gmail.com`, copy-email interaction, safe inquiry guidance |
+| Homepage founder entry point | Implemented in source | Links directly to the founder section on the Company page |
 | Commercial page | Implemented in source | Licensing, integration, research, engineering engagement descriptions |
-| Contact page | Implemented in source | Public GitHub channel; no unbacked contact form |
+| Contact page | Implemented in source | Direct founder email and public GitHub channel; no unbacked server-side contact form |
 | Accessibility foundations | Implemented in source | Semantic landmarks, skip link, labels, focus states, reduced-motion support |
 | Static website audit harness | Source committed | `scripts/verify-website.py`; dependency-free local link, asset, landmark, metadata, and runtime checks; execution pending
 | Third-party runtime dependencies | None in source | Local CSS/JS only; no remote fonts, scripts, trackers, or CDN |
