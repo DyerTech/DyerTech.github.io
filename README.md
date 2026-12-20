@@ -10,13 +10,17 @@ Official public-facing corporate website for Dyer-Tech.
 The public website is a dependency-free, multi-page static site with dedicated navigation tabs and separate page documents:
 
 - **Home** — company introduction and primary navigation.
-- **Portfolio** — searchable and filterable directory of selected technology initiatives.
+- **Portfolio** — searchable, filterable directory with individual public scope profiles for 12 selected initiatives.
+- **Ecosystem** — interactive domain explorer that explicitly distinguishes portfolio taxonomy from verified technical dependencies.
+- **Innovation & IP** — provenance, integrity, disclosure, and ownership-evidence framework.
+- **Trust center** — public security, privacy, vulnerability-handling, and assurance information.
+- **Release ledger** — public separation of source status, verification, deployment, and production acceptance.
 - **Engineering** — engineering doctrine, security boundaries, resilience, and release verification.
 - **Company** — purpose, portfolio structure, and ownership/provenance approach.
-- **Commercial** — potential licensing, integration, research, and engineering engagement pathways.
+- **Commercial** — potential licensing, integration, research, and engineering engagement pathways, plus a browser-local brief generator that does not transmit entered data.
 - **Contact** — official public channels and safe inquiry guidance.
 
-Shared styling and behavior live in first-party local assets. Navigation works without a client-side framework or remote runtime dependency. The site includes responsive layouts, mobile navigation, active-page indication, semantic landmarks, keyboard focus states, reduced-motion support, and accessible portfolio filtering.
+Shared styling and behavior live in first-party local assets. The expanded discovery layer includes system profile pages, category filtering, an interactive domain inspector, and a local-only engagement brief generator. Navigation works without a client-side framework or remote runtime dependency. The site includes responsive layouts, mobile navigation, active-page indication, semantic landmarks, keyboard focus states, reduced-motion support, and accessible portfolio filtering.
 
 ## Repository layout
 
