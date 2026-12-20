@@ -38,8 +38,14 @@
 - `pages/company.html`
 - `pages/commercial.html`
 - `pages/contact.html`
+- `pages/ecosystem.html`
+- `pages/innovation.html`
+- `pages/trust.html`
+- `pages/releases.html`
+- `pages/systems/*.html` — 12 public scope profiles
 - `assets/css/site.css`
 - `assets/js/site.js`
+- `scripts/verify-website.py`
 
 The site is static and can be previewed locally with Python's standard HTTP server. It does not require a frontend package manager or runtime framework.
 
