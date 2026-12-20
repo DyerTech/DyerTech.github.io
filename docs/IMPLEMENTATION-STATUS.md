@@ -26,6 +26,10 @@
 | Commercial FAQ | Implemented in source | Clarifies licensing availability, integration review, confidential information handling, and non-binding inquiry status |
 | Contact inquiry routing | Implemented in source | Four mailto shortcuts for licensing, integration, collaboration, and engineering inquiries; no server-side lead capture |
 | SEO and social sharing metadata | Implemented in source | Homepage Organization JSON-LD, canonical URL, Open Graph metadata; portfolio, commercial, and contact metadata |
+| Search crawler directives | Source committed | Root `robots.txt` allows public crawling and references the XML sitemap |
+| XML sitemap | Source committed | Root `sitemap.xml` enumerates homepage, core pages, and 12 public system profiles |
+| Brand favicon | Source committed | Custom Dyer-Tech SVG mark; linked from homepage, portfolio, commercial, and contact entry pages |
+| System profile conversion paths | Implemented in source | All 12 public system profiles link into commercial discovery without implying asset availability |
 | Shared design system | Source committed | `assets/css/site.css` |
 | Shared interaction layer | Source committed | `assets/js/site.js` |
 | Portfolio directory | Implemented in source | Search, category filters, live result count, empty state |
