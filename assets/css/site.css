@@ -128,3 +128,20 @@ body{background-color:#050a12;background-image:radial-gradient(ellipse at 78% 0%
 .faq-item p{margin:0;padding:0 0 17px;color:#9eb3c6;font-size:11px;line-height:1.8;max-width:900px}
 @media(max-width:1000px){.proof-grid,.commercial-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.buyer-path-layout{grid-template-columns:1fr}.buyer-path-result{min-height:0}.proof-grid,.commercial-steps{grid-template-columns:1fr}.conversion-band{align-items:stretch;flex-direction:column}.conversion-actions{justify-content:flex-start}.conversion-actions .btn{flex:1}.buyer-path-option:hover,.buyer-path-option[aria-pressed=true]{transform:none}}
+
+.challenge-section{background:linear-gradient(180deg,#08121e,#070f19);border-top:1px solid #1e354a;border-bottom:1px solid #1e354a}
+.challenge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.challenge-card{padding:23px;border:1px solid #2b455c;border-radius:17px;background:linear-gradient(145deg,#102236,#09131f);position:relative;overflow:hidden}
+.challenge-card:after{content:"";position:absolute;right:-45px;top:-45px;width:120px;height:120px;border:1px solid #5bd9e51c;border-radius:50%;box-shadow:0 0 0 20px #5bd9e508,0 0 0 40px #5bd9e505}
+.challenge-card>span{font-size:8px;font-weight:850;letter-spacing:.16em;color:#6de2ed}
+.challenge-card h3{font-size:20px;margin:19px 0 8px;letter-spacing:-.025em}
+.challenge-card p{font-size:11px;line-height:1.8;color:#9db2c5;min-height:78px}
+.challenge-card>div{border-top:1px solid #2b4358;padding-top:13px;color:#9fb8ca;font-size:10px;line-height:1.7}
+.challenge-card>div b{display:block;color:#6fe3ee;font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.contact-intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 24px}
+.contact-intent{display:grid;gap:5px;padding:16px;border:1px solid #2b455c;border-radius:13px;background:linear-gradient(120deg,#102236,#0a1420);transition:border-color .2s,transform .2s}
+.contact-intent:hover{border-color:#62d8e6;transform:translateY(-2px)}
+.contact-intent span{font-size:8px;font-weight:850;letter-spacing:.13em;color:#6de2ed}
+.contact-intent strong{font-size:13px}.contact-intent small{font-size:10px;color:#91a9bd}
+@media(max-width:900px){.challenge-grid{grid-template-columns:1fr}.challenge-card p{min-height:0}}
+@media(max-width:600px){.contact-intent-grid{grid-template-columns:1fr}}
