@@ -15,10 +15,17 @@
 | Trust center | Implemented in source | Public security and assurance principles with explicit non-certification statement |
 | Release ledger | Implemented in source | Public source/test/deployment/acceptance status separation |
 | Public asset register | Source committed | `pages/asset-register.html`; searchable public index of selected IP/platform records and GitHub repository states; restricted and unclassified material excluded |
-| Local engagement brief builder | Implemented in source | Browser-local form generates, copies, and downloads Markdown; no server submission
+| Local engagement brief builder | Implemented in source | Browser-local form generates, copies, and downloads Markdown; no server submission |
 | Navigation tabs | Implemented in source | Shared primary navigation with active-page indication |
 | Mobile navigation | Implemented in source | Accessible menu toggle and responsive navigation |
 | Next-generation homepage visual experience | Implemented in source | Custom SVG architecture visualization, animated orbital system, responsive command-style hero, expandable capability panels; illustrative only, not live telemetry |
+| Homepage problem framing | Implemented in source | Three challenge/response narratives: fragmented authority, fragile integration, and unverifiable claims |
+| Interactive visitor-intent selector | Implemented in source | Four browser-local paths for technology evaluation, licensing, integration, and collaboration; routes to relevant pages/anchors; no data transmission |
+| Evidence-led confidence pathways | Implemented in source | Direct routes to engineering, release discipline, innovation/IP, and trust information |
+| Commercial qualification experience | Implemented in source | Four-stage discover/qualify/define/execute model, sample deliverable categories, fit signals, and early risk questions |
+| Commercial FAQ | Implemented in source | Clarifies licensing availability, integration review, confidential information handling, and non-binding inquiry status |
+| Contact inquiry routing | Implemented in source | Four mailto shortcuts for licensing, integration, collaboration, and engineering inquiries; no server-side lead capture |
+| SEO and social sharing metadata | Implemented in source | Homepage Organization JSON-LD, canonical URL, Open Graph metadata; portfolio, commercial, and contact metadata |
 | Shared design system | Source committed | `assets/css/site.css` |
 | Shared interaction layer | Source committed | `assets/js/site.js` |
 | Portfolio directory | Implemented in source | Search, category filters, live result count, empty state |
