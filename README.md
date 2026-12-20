@@ -81,7 +81,17 @@ See [services/dt-scope/README.md](services/dt-scope/README.md) and [docs/IMPLEME
 
 Committed source does not prove that Pages is enabled or that deployment succeeded.
 
-## Local verification\n\nRun the dependency-free static website audit from the repository root:\n\n```bash\npython scripts/verify-website.py\n```\n\nThe audit checks required pages, local links and assets, page landmarks and metadata, system profile coverage, and first-party runtime boundaries. It does not replace browser testing, assistive-technology testing, security review, or deployment verification.\n\n## Local preview
+## Local verification
+
+Run the dependency-free static website audit from the repository root:
+
+```bash
+python scripts/verify-website.py
+```
+
+The audit checks required pages, local links and assets, page landmarks and metadata, system profile coverage, and first-party runtime boundaries. It does not replace browser testing, assistive-technology testing, security review, or deployment verification.
+
+## Local preview
 
 The static site requires no package manager, Docker, build step, or external dependency. With Python 3 installed, run:
 
