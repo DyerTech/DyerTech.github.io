@@ -42,7 +42,7 @@ Shared styling and behavior live in first-party local assets. The expanded disco
 ├── docs/
 │   └── IMPLEMENTATION-STATUS.md
 ├── scripts/
-│   └── verify-dt-scope.ps1
+│   ├── verify-dt-scope.ps1\n│   └── verify-website.py
 ├── services/
 │   └── dt-scope/
 └── .github/workflows/
@@ -75,7 +75,7 @@ See [services/dt-scope/README.md](services/dt-scope/README.md) and [docs/IMPLEME
 
 Committed source does not prove that Pages is enabled or that deployment succeeded.
 
-## Local preview
+## Local verification\n\nRun the dependency-free static website audit from the repository root:\n\n```bash\npython scripts/verify-website.py\n```\n\nThe audit checks required pages, local links and assets, page landmarks and metadata, system profile coverage, and first-party runtime boundaries. It does not replace browser testing, assistive-technology testing, security review, or deployment verification.\n\n## Local preview
 
 The static site requires no package manager, Docker, build step, or external dependency. With Python 3 installed, run:
 
