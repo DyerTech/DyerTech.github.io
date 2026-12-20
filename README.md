@@ -42,6 +42,7 @@ Shared styling and behavior live in first-party local assets. The expanded disco
 │   ├── innovation.html
 │   ├── trust.html
 │   ├── releases.html
+│   ├── asset-register.html
 │   └── systems/ (12 individual public scope profiles)
 ├── .nojekyll
 ├── README.md
