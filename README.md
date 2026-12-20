@@ -11,7 +11,7 @@ The public website is a dependency-free, multi-page static site with dedicated n
 
 - **Home** — company introduction and primary navigation.
 - **Portfolio** — searchable, filterable directory with individual public scope profiles for 12 selected initiatives.
-- **Public asset register** — searchable inventory of 47 selected platform/IP records and 16 GitHub repository records, with evidence-level distinctions and disclosure controls.
+- **Public asset register** — searchable inventory of 48 selected platform/IP records and 16 GitHub repository records, with evidence-level distinctions and disclosure controls.
 - **Ecosystem** — interactive domain explorer that explicitly distinguishes portfolio taxonomy from verified technical dependencies.
 - **Innovation & IP** — provenance, integrity, disclosure, and ownership-evidence framework.
 - **Trust center** — public security, privacy, vulnerability-handling, and assurance information.
