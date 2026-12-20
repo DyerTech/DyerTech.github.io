@@ -6,3 +6,21 @@
 @media(max-width:650px){.main-nav{gap:3px}.nav-menu{width:100%}.nav-menu>summary{padding:12px}.nav-panel{position:static;box-shadow:none;margin:3px 0 7px 10px;min-width:0}.ecosystem-grid,.brief-builder{grid-template-columns:1fr}.brief-field.full{grid-column:auto}}
 
 .empty:not([hidden]){display:block}
+
+/* Founder & Leadership interactive modules */
+.principle-lab,.decision-lab,.lifecycle{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(0,1.35fr);gap:16px;align-items:start}
+.principle-controls,.decision-options,.lifecycle-steps{display:grid;gap:8px}
+.principle-button,.decision-button,.lifecycle-step{width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#112033,#0a1420);color:#c7d7e6;font:inherit;font-size:12px;font-weight:750;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.principle-button:hover,.decision-button:hover,.lifecycle-step:hover{border-color:#65dced;transform:translateY(-1px)}
+.principle-button[aria-pressed=true],.decision-button[aria-pressed=true],.lifecycle-step[aria-pressed=true]{border-color:var(--cyan);background:#123247;color:#f0fcff;box-shadow:inset 3px 0 var(--cyan)}
+.principle-inspector,.decision-result,.lifecycle-detail{min-height:260px}
+.principle-inspector h3,.decision-result h3,.lifecycle-detail h3{font-size:24px;margin:12px 0}
+.principle-inspector p,.decision-result p,.lifecycle-detail p{font-size:13px;color:var(--muted);line-height:1.8}
+.principle-inspector .notice{margin-top:22px}
+.principle-inspector .notice p{margin:6px 0 0}
+.decision-result ol{padding-left:22px;color:#c5d5e4;font-size:13px;line-height:1.9}
+.lifecycle{grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr)}
+.lifecycle-step{display:flex;align-items:center;gap:12px}
+.lifecycle-step span{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #315b70;border-radius:8px;color:var(--cyan);font-size:10px}
+@media(max-width:700px){.principle-lab,.decision-lab,.lifecycle{grid-template-columns:1fr}.principle-inspector,.decision-result,.lifecycle-detail{min-height:0}}
+@media(prefers-reduced-motion:reduce){.principle-button,.decision-button,.lifecycle-step{transition:none}}
