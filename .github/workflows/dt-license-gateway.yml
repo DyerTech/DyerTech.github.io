@@ -1,0 +1,36 @@
+name: DT-License-Gateway
+
+on:
+  push:
+    branches: [ "feat/dt-license-gateway-intake" ]
+    paths:
+      - "services/dt-license-gateway/**"
+      - ".github/workflows/dt-license-gateway.yml"
+  pull_request:
+    paths:
+      - "services/dt-license-gateway/**"
+      - ".github/workflows/dt-license-gateway.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dt-license-gateway-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install stable Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - name: Format check
+        run: cargo +stable fmt --manifest-path services/dt-license-gateway/Cargo.toml -- --check
+      - name: Test
+        run: cargo +stable test --manifest-path services/dt-license-gateway/Cargo.toml --all-targets
+      - name: Clippy
+        run: cargo +stable clippy --manifest-path services/dt-license-gateway/Cargo.toml --all-targets -- -D warnings
