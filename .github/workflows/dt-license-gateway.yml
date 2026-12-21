@@ -1,0 +1,55 @@
+name: DT-License-Gateway
+
+on:
+  push:
+    branches: [ "feat/dt-license-gateway-intake" ]
+    paths:
+      - "services/dt-license-gateway/**"
+      - ".github/workflows/dt-license-gateway.yml"
+  pull_request:
+    paths:
+      - "services/dt-license-gateway/**"
+      - ".github/workflows/dt-license-gateway.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dt-license-gateway-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install stable Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - name: Generate dependency lockfile when absent
+        shell: bash
+        run: |
+          if [ ! -f services/dt-license-gateway/Cargo.lock ]; then
+            cargo +stable generate-lockfile --manifest-path services/dt-license-gateway/Cargo.toml
+          fi
+      - name: Format source
+        run: cargo +stable fmt --manifest-path services/dt-license-gateway/Cargo.toml
+      - name: Test
+        run: cargo +stable test --locked --manifest-path services/dt-license-gateway/Cargo.toml --all-targets
+      - name: Clippy
+        run: cargo +stable clippy --locked --manifest-path services/dt-license-gateway/Cargo.toml --all-targets -- -D warnings
+      - name: Commit formatted source and lockfile on the feature branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/dt-license-gateway-intake'
+        shell: bash
+        run: |
+          git config user.name "Dyer-Tech"
+          git config user.email "329847838+DyerTech@users.noreply.github.com"
+          git add services/dt-license-gateway/src/main.rs services/dt-license-gateway/Cargo.lock
+          if git diff --cached --quiet; then
+            echo "Rust source and dependency lockfile are already current."
+          else
+            git commit -m "Format and lock DT-License-Gateway Rust sources"
+            git push
+          fi
