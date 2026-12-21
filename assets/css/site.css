@@ -167,7 +167,7 @@ body{background-color:#050a12;background-image:radial-gradient(ellipse at 78% 0%
 .world-intro h1{font-size:clamp(34px,5vw,58px);margin:12px 0}
 .world-intro p{max-width:680px;color:#a5bbcf}
 .world-stage{height:min(68vh,720px);min-height:470px;position:relative;isolation:isolate;overflow:hidden;border-top:1px solid #31546c88;border-bottom:1px solid #31546c88;background:radial-gradient(ellipse at 50% 52%,#0b2945aa,transparent 58%)}
-.world-stage .dyer-world-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.world-stage .dyer-world-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}.world-stage .dyer-world-canvas:focus-visible{outline:2px solid #72e8fa;outline-offset:-5px}
 .world-stage .dyer-world-canvas:active{cursor:grabbing}
 .world-stage .world-loading{font-size:10px}
 .world-hud{position:absolute;inset:0;z-index:4;pointer-events:none}
