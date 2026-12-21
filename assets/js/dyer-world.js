@@ -21,7 +21,7 @@ if(canvas){
     const fragment=`#version 300 es
     precision highp float;
     in vec3 vNormal; in vec3 vWorld; in vec3 vLocal;
-    uniform float uTime; uniform vec3 uLight; uniform float uAtmosphere;
+    uniform float uTime; uniform vec3 uLight; uniform vec3 uCamera; uniform float uAtmosphere;
     out vec4 outColor;
     float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
     float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);
@@ -29,7 +29,7 @@ if(canvas){
       mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
     float fbm(vec3 p){float v=0.0,a=.52;for(int i=0;i<5;i++){v+=a*noise(p);p*=2.03;a*=.49;}return v;}
     void main(){
-      vec3 N=normalize(vNormal);vec3 V=normalize(-vWorld);float ndl=max(dot(N,normalize(uLight)),0.0);
+      vec3 N=normalize(vNormal);vec3 V=normalize(uCamera-vWorld);float ndl=max(dot(N,normalize(uLight)),0.0);
       float n=fbm(vLocal*3.8+vec3(0.0,uTime*.018,0.0));float ridged=1.0-abs(2.0*fbm(vLocal*8.0)-1.0);
       float land=smoothstep(.43,.62,n+ridged*.13);
       vec3 deep=vec3(.008,.025,.065),ocean=vec3(.012,.105,.19),landA=vec3(.018,.16,.25),landB=vec3(.035,.34,.43);
@@ -51,7 +51,7 @@ if(canvas){
     void main(){gl_Position=uVP*vec4(aPosition,1.0);gl_PointSize=aSize*(.8+.2*sin(uTime*1.7+aPosition.x*19.));vTwinkle=.45+.55*sin(uTime*1.3+aPosition.z*27.);}`;
     const starFragment=`#version 300 es
     precision highp float;in float vTwinkle;out vec4 outColor;
-    void main(){vec2 p=gl_PointCoord-.5;float d=length(p);float a=smoothstep(.5,.05,d)*vTwinkle;outColor=vec4(.34,.72,1.0,a);}`;
+    void main(){vec2 p=gl_PointCoord-.5;float d=length(p);float a=(1.0-smoothstep(.05,.5,d))*vTwinkle;outColor=vec4(.34,.72,1.0,a);}`;
     function compile(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw Error(e);}return sh;}
     function program(v,f){const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,v));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
     function sphere(lat=72,lon=112){const p=[],n=[],idx=[];for(let y=0;y<=lat;y++){const v=y/lat,phi=v*Math.PI;for(let x=0;x<=lon;x++){const u=x/lon,theta=u*Math.PI*2;const X=-Math.cos(theta)*Math.sin(phi),Y=Math.cos(phi),Z=Math.sin(theta)*Math.sin(phi);p.push(X,Y,Z);n.push(X,Y,Z);}}for(let y=0;y<lat;y++)for(let x=0;x<lon;x++){const a=y*(lon+1)+x,b=a+lon+1;idx.push(a,b,a+1,b,b+1,a+1);}return {p:new Float32Array(p),n:new Float32Array(n),i:new Uint16Array(idx)};}
@@ -80,7 +80,7 @@ if(canvas){
       const aspect=canvas.width/canvas.height,proj=perspective(.78,aspect,.1,80),view=translate(-zoom),vp=multiply(proj,view);
       gl.useProgram(starProgram);gl.uniformMatrix4fv(gl.getUniformLocation(starProgram,"uVP"),false,vp);gl.uniform1f(gl.getUniformLocation(starProgram,"uTime"),elapsed);gl.bindVertexArray(starVao);gl.drawArrays(gl.POINTS,0,900);
       const auto=reduced.matches?0:elapsed*.075;const model=multiply(rotateY(rotY+auto),rotateX(rotX));const mvp=multiply(vp,model);
-      gl.useProgram(planetProgram);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uMVP"),false,mvp);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uModel"),false,model);gl.uniform1f(gl.getUniformLocation(planetProgram,"uTime"),elapsed);gl.uniform3f(gl.getUniformLocation(planetProgram,"uLight"),-.55,.42,.72);gl.uniform1f(gl.getUniformLocation(planetProgram,"uAtmosphere"),0);
+      gl.useProgram(planetProgram);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uMVP"),false,mvp);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uModel"),false,model);gl.uniform1f(gl.getUniformLocation(planetProgram,"uTime"),elapsed);gl.uniform3f(gl.getUniformLocation(planetProgram,"uLight"),-.55,.42,.72);gl.uniform3f(gl.getUniformLocation(planetProgram,"uCamera"),0,0,zoom);gl.uniform1f(gl.getUniformLocation(planetProgram,"uAtmosphere"),0);
       gl.bindVertexArray(planet.vao);gl.disable(gl.BLEND);gl.drawElements(gl.TRIANGLES,planet.count,gl.UNSIGNED_SHORT,0);
       gl.enable(gl.BLEND);gl.depthMask(false);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uMVP"),false,multiply(vp,multiply(model,new Float32Array([1.045,0,0,0,0,1.045,0,0,0,0,1.045,0,0,0,0,1]))));gl.uniform1f(gl.getUniformLocation(planetProgram,"uAtmosphere"),1);gl.drawElements(gl.TRIANGLES,planet.count,gl.UNSIGNED_SHORT,0);gl.depthMask(true);gl.bindVertexArray(null);
       if(fallback)fallback.hidden=true;
