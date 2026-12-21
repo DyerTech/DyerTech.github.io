@@ -37,7 +37,7 @@ Accepted fields:
 
 Unknown JSON fields are rejected. Body size is capped at 16 KiB. Individual fields have length bounds. Engagement and deployment values use allowlists. Attachments are not accepted. Client IP addresses, user-agent strings, browser fingerprints, and full referrer URLs are not stored.
 
-The contact and inquiry payload is serialized and encrypted with AES-256-GCM before it enters SQLite. A fresh 96-bit nonce is generated for every record. The inquiry UUID is used as additional authenticated data. The database stores only the opaque ID, timestamp, key version, nonce, ciphertext, and workflow state. A separate audit row stores a SHA-256 hash of the ciphertext and a previous-event hash; it does not store contact details.
+The contact and inquiry payload is serialized and encrypted with AES-256-GCM before it enters SQLite. A fresh 96-bit nonce is generated for every record. The inquiry UUID and key version are used as additional authenticated data. The database stores only the opaque ID, timestamp, key version, nonce, ciphertext, and workflow state. A separate audit row stores a SHA-256 hash of the ciphertext and a previous-event hash; it does not store contact details. SQLite triggers reject ordinary UPDATE and DELETE operations against the audit table.
 
 ## 4. Threat model
 
