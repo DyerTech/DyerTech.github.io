@@ -79,11 +79,15 @@ if(canvas){
     function scale(x,y,z){return new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]);}
     function rotateY(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);}
     function rotateX(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]);}
-    let drag=false,lastX=0,lastY=0,rotX=-.12,rotY=.18,zoom=4.15,frame=0,lastTime=0,elapsed=0,contextLost=false;
-    canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-    canvas.addEventListener("pointermove",e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.006;rotX=Math.max(-1.05,Math.min(1.05,rotX+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY;});
-    const stopDrag=()=>drag=false;canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
+    let drag=false,lastX=0,lastY=0,lastPinch=0,rotX=-.12,rotY=.18,zoom=4.15,frame=0,lastTime=0,elapsed=0,contextLost=false;
+    const activePointers=new Map();
+    const pinchDistance=()=>{const pts=[...activePointers.values()];if(pts.length<2)return 0;return Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);};
+    canvas.addEventListener("pointerdown",e=>{activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(activePointers.size===1){drag=true;lastX=e.clientX;lastY=e.clientY;}else if(activePointers.size===2){drag=false;lastPinch=pinchDistance();}});
+    canvas.addEventListener("pointermove",e=>{if(!activePointers.has(e.pointerId))return;const previous=activePointers.get(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const distance=pinchDistance();if(lastPinch>0)zoom=Math.max(3.1,Math.min(6.2,zoom-(distance-lastPinch)*.009));lastPinch=distance;return;}if(!drag)return;rotY+=(e.clientX-previous.x)*.006;rotX=Math.max(-1.05,Math.min(1.05,rotX+(e.clientY-previous.y)*.004));lastX=e.clientX;lastY=e.clientY;});
+    const stopPointer=e=>{activePointers.delete(e.pointerId);if(activePointers.size===1){const remaining=[...activePointers.values()][0];lastX=remaining.x;lastY=remaining.y;drag=true;}else{drag=false;lastPinch=0;}};
+    canvas.addEventListener("pointerup",stopPointer);canvas.addEventListener("pointercancel",stopPointer);canvas.addEventListener("lostpointercapture",stopPointer);
     canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(3.1,Math.min(6.2,zoom+Math.sign(e.deltaY)*.22));},{passive:false});
+    if(canvas.hasAttribute("data-world-interactive"))canvas.addEventListener("keydown",e=>{const step=.12;if(e.key==="ArrowLeft"){rotY-=step;e.preventDefault();}else if(e.key==="ArrowRight"){rotY+=step;e.preventDefault();}else if(e.key==="ArrowUp"){rotX=Math.max(-1.05,rotX-step);e.preventDefault();}else if(e.key==="ArrowDown"){rotX=Math.min(1.05,rotX+step);e.preventDefault();}else if(e.key==="+"||e.key==="="){zoom=Math.max(3.1,zoom-.2);e.preventDefault();}else if(e.key==="-"){zoom=Math.min(6.2,zoom+.2);e.preventDefault();}});
     const resize=()=>{const rect=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,coarse?1.35:1.8);const w=Math.max(1,Math.floor(rect.width*dpr)),h=Math.max(1,Math.floor(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}};
     const ro=new ResizeObserver(resize);ro.observe(stage);resize();
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
