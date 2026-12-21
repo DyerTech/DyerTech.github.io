@@ -25,7 +25,7 @@
 <p>A living visual map of independent technology domains. Rotate the planetary environment, explore the system territories, and move directly into each platform's public profile.</p>
 </div></section>
 <section class="world-stage" aria-label="Interactive Dyer-Tech planetary environment">
-<canvas class="dyer-world-canvas" data-dyer-world aria-hidden="true">Interactive planetary visualization. System links are provided below.</canvas>
+<canvas class="dyer-world-canvas" data-dyer-world data-world-interactive tabindex="0" role="img" aria-label="Interactive planetary visualization. Use arrow keys to rotate and plus or minus to zoom. System territory links are available around the globe and below.">Interactive planetary visualization. System links are provided below.</canvas>
 <div class="world-loading" data-world-fallback aria-hidden="true"><span></span> INITIALIZING DYER-TECH WORLD</div>
 <div class="world-hud" aria-label="System territory navigation">
 <a class="orbit-label label-governance" href="systems/dyergov.html"><b>01</b><span>GOVERNANCE · DYERGOV</span></a>
@@ -34,7 +34,7 @@
 <a class="orbit-label label-infrastructure" href="systems/dyervault.html"><b>04</b><span>INFRASTRUCTURE · DYERVAULT</span></a>
 <a class="orbit-label label-adaptive" href="systems/dyerland.html"><b>05</b><span>ADAPTIVE SYSTEMS · DYERLAND</span></a>
 </div>
-<div class="world-instructions">DRAG TO ROTATE · SCROLL TO ZOOM</div>
+<div class="world-instructions" id="worldControls">DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM · ARROW KEYS TO CONTROL</div>
 <div class="world-side-note">FIRST-PARTY WEBGL2 · PROCEDURAL SURFACE</div>
 </section>
 <section class="world-territories"><div class="wrap">
