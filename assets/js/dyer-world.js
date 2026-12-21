@@ -52,13 +52,22 @@ if(canvas){
     const starFragment=`#version 300 es
     precision highp float;in float vTwinkle;out vec4 outColor;
     void main(){vec2 p=gl_PointCoord-.5;float d=length(p);float a=(1.0-smoothstep(.05,.5,d))*vTwinkle;outColor=vec4(.34,.72,1.0,a);}`;
+    const orbitVertex=`#version 300 es
+    precision highp float;in vec3 aPosition;uniform mat4 uMVP;out float vFade;
+    void main(){gl_Position=uMVP*vec4(aPosition,1.0);vFade=1.0-smoothstep(1.35,1.8,length(aPosition));}`;
+    const orbitFragment=`#version 300 es
+    precision highp float;in float vFade;uniform float uAlpha;out vec4 outColor;
+    void main(){outColor=vec4(.12,.62,.98,uAlpha*vFade);}`;
     function compile(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw Error(e);}return sh;}
     function program(v,f){const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,v));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
     function sphere(lat=72,lon=112){const p=[],n=[],idx=[];for(let y=0;y<=lat;y++){const v=y/lat,phi=v*Math.PI;for(let x=0;x<=lon;x++){const u=x/lon,theta=u*Math.PI*2;const X=-Math.cos(theta)*Math.sin(phi),Y=Math.cos(phi),Z=Math.sin(theta)*Math.sin(phi);p.push(X,Y,Z);n.push(X,Y,Z);}}for(let y=0;y<lat;y++)for(let x=0;x<lon;x++){const a=y*(lon+1)+x,b=a+lon+1;idx.push(a,b,a+1,b,b+1,a+1);}return {p:new Float32Array(p),n:new Float32Array(n),i:new Uint16Array(idx)};}
     function mesh(data){const vao=gl.createVertexArray();gl.bindVertexArray(vao);const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,data.p,gl.STATIC_DRAW);let loc=gl.getAttribLocation(planetProgram,"aPosition");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,data.n,gl.STATIC_DRAW);loc=gl.getAttribLocation(planetProgram,"aNormal");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.i,gl.STATIC_DRAW);gl.bindVertexArray(null);return {vao,count:data.i.length};}
-    let planetProgram=null,starProgram=null;try{planetProgram=program(vertex,fragment);starProgram=program(starVertex,starFragment);}catch(error){console.error("Dyer-Tech shader compilation failed:",error);canvas.hidden=true;if(fallback){fallback.hidden=false;fallback.textContent="3D VIEW UNAVAILABLE · EXPLORE THE SYSTEMS BELOW";}}
-    if(planetProgram&&starProgram){
+    let planetProgram=null,starProgram=null,orbitProgram=null;try{planetProgram=program(vertex,fragment);starProgram=program(starVertex,starFragment);orbitProgram=program(orbitVertex,orbitFragment);}catch(error){console.error("Dyer-Tech shader compilation failed:",error);canvas.hidden=true;if(fallback){fallback.hidden=false;fallback.textContent="3D VIEW UNAVAILABLE · EXPLORE THE SYSTEMS BELOW";}}
+    if(planetProgram&&starProgram&&orbitProgram){
     const planet=mesh(sphere());
+    function orbitPoints(segments=240){const points=new Float32Array(segments*3);for(let i=0;i<segments;i++){const a=i/segments*Math.PI*2;points[i*3]=Math.cos(a);points[i*3+1]=Math.sin(a);points[i*3+2]=0;}return points;}
+    const orbitVao=gl.createVertexArray();gl.bindVertexArray(orbitVao);const orbitBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,orbitBuffer);const orbitData=orbitPoints();gl.bufferData(gl.ARRAY_BUFFER,orbitData,gl.STATIC_DRAW);let orbitLoc=gl.getAttribLocation(orbitProgram,"aPosition");gl.enableVertexAttribArray(orbitLoc);gl.vertexAttribPointer(orbitLoc,3,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+    const satelliteData=new Float32Array(5*4);const satelliteVao=gl.createVertexArray();gl.bindVertexArray(satelliteVao);const satelliteBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,satelliteBuffer);gl.bufferData(gl.ARRAY_BUFFER,satelliteData,gl.DYNAMIC_DRAW);let satelliteLoc=gl.getAttribLocation(starProgram,"aPosition");gl.enableVertexAttribArray(satelliteLoc);gl.vertexAttribPointer(satelliteLoc,3,gl.FLOAT,false,16,0);satelliteLoc=gl.getAttribLocation(starProgram,"aSize");gl.enableVertexAttribArray(satelliteLoc);gl.vertexAttribPointer(satelliteLoc,1,gl.FLOAT,false,16,12);gl.bindVertexArray(null);
     const starData=new Float32Array(900*4);let seed=0xD1E7EC;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
     for(let i=0;i<900;i++){const k=i*4;starData[k]=(rand()-.5)*34;starData[k+1]=(rand()-.5)*22;starData[k+2]=-3-rand()*25;starData[k+3]=1+rand()*2.4;}
     const starVao=gl.createVertexArray();gl.bindVertexArray(starVao);const sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferData(gl.ARRAY_BUFFER,starData,gl.STATIC_DRAW);
@@ -67,6 +76,7 @@ if(canvas){
     function multiply(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
     function perspective(fovy,aspect,near,far){const f=1/Math.tan(fovy/2),nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]);}
     function translate(z){const m=ident();m[14]=z;return m;}
+    function scale(x,y,z){return new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]);}
     function rotateY(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);}
     function rotateX(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]);}
     let drag=false,lastX=0,lastY=0,rotX=-.12,rotY=.18,zoom=4.15,frame=0,lastTime=0,elapsed=0,contextLost=false;
@@ -81,8 +91,19 @@ if(canvas){
       const aspect=canvas.width/canvas.height,proj=perspective(.78,aspect,.1,80),view=translate(-zoom),vp=multiply(proj,view);
       gl.useProgram(starProgram);gl.uniformMatrix4fv(gl.getUniformLocation(starProgram,"uVP"),false,vp);gl.uniform1f(gl.getUniformLocation(starProgram,"uTime"),elapsed);gl.bindVertexArray(starVao);gl.drawArrays(gl.POINTS,0,900);
       const auto=reduced.matches?0:elapsed*.075;const model=multiply(rotateY(rotY+auto),rotateX(rotX));const mvp=multiply(vp,model);
+      gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(orbitProgram);
+      const ringTransforms=[
+        multiply(rotateX(.92),scale(1.62,1.02,1)),
+        multiply(rotateY(.78),multiply(rotateX(1.28),scale(1.82,1.18,1))),
+        multiply(rotateY(-.52),multiply(rotateX(.48),scale(1.38,1.38,1)))
+      ];
+      gl.bindVertexArray(orbitVao);
+      ringTransforms.forEach((ring,index)=>{gl.uniformMatrix4fv(gl.getUniformLocation(orbitProgram,"uMVP"),false,multiply(vp,multiply(model,ring)));gl.uniform1f(gl.getUniformLocation(orbitProgram,"uAlpha"),.18+index*.035);gl.drawArrays(gl.LINE_LOOP,0,orbitData.length/3);});
+      gl.depthMask(true);
       gl.useProgram(planetProgram);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uMVP"),false,mvp);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uModel"),false,model);gl.uniform1f(gl.getUniformLocation(planetProgram,"uTime"),elapsed);gl.uniform3f(gl.getUniformLocation(planetProgram,"uLight"),-.55,.42,.72);gl.uniform3f(gl.getUniformLocation(planetProgram,"uCamera"),0,0,zoom);gl.uniform1f(gl.getUniformLocation(planetProgram,"uAtmosphere"),0);
       gl.bindVertexArray(planet.vao);gl.disable(gl.BLEND);gl.drawElements(gl.TRIANGLES,planet.count,gl.UNSIGNED_SHORT,0);
+      for(let i=0;i<5;i++){const a=elapsed*(.19+i*.018)+i*1.2566,k=i*4;satelliteData[k]=Math.cos(a)*(1.58+i*.035);satelliteData[k+1]=Math.sin(a)*(.98+i*.025);satelliteData[k+2]=Math.sin(a*1.7)*.24;satelliteData[k+3]=3.2+(i%2)*1.8;}
+      gl.bindBuffer(gl.ARRAY_BUFFER,satelliteBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,satelliteData);gl.useProgram(starProgram);gl.uniformMatrix4fv(gl.getUniformLocation(starProgram,"uVP"),false,multiply(vp,model));gl.uniform1f(gl.getUniformLocation(starProgram,"uTime"),elapsed);gl.enable(gl.BLEND);gl.depthMask(false);gl.bindVertexArray(satelliteVao);gl.drawArrays(gl.POINTS,0,5);
       gl.enable(gl.BLEND);gl.depthMask(false);gl.uniformMatrix4fv(gl.getUniformLocation(planetProgram,"uMVP"),false,multiply(vp,multiply(model,new Float32Array([1.045,0,0,0,0,1.045,0,0,0,0,1.045,0,0,0,0,1]))));gl.uniform1f(gl.getUniformLocation(planetProgram,"uAtmosphere"),1);gl.drawElements(gl.TRIANGLES,planet.count,gl.UNSIGNED_SHORT,0);gl.depthMask(true);gl.bindVertexArray(null);
       if(fallback)fallback.hidden=true;
     }
