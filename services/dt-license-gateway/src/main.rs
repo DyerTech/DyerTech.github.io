@@ -415,4 +415,56 @@ mod tests {
         assert!(limiter.allow());
         assert!(!limiter.allow());
     }
+
+    async fn test_state() -> AppState {
+        let db = SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
+        initialize(&db).await.unwrap();
+        AppState {
+            db,
+            cipher: Arc::new(Aes256Gcm::new_from_slice(&[7u8; 32]).unwrap()),
+            key_version: 1,
+            limiter: Arc::new(GlobalLimiter::new(20.0, 0.0)),
+        }
+    }
+
+    #[tokio::test]
+    async fn persists_encrypted_payload_and_audit_record() {
+        let state = test_state().await;
+        let response = submit(State(state.clone()), Json(sample())).await.into_response();
+        assert_eq!(response.status(), StatusCode::ACCEPTED);
+
+        let (nonce, ciphertext): (Vec<u8>, Vec<u8>) = sqlx::query_as(
+            "SELECT nonce, ciphertext FROM sealed_inquiries LIMIT 1"
+        ).fetch_one(&state.db).await.unwrap();
+
+        assert_eq!(nonce.len(), 12);
+        assert!(!ciphertext.windows(b"alex@example.com".len()).any(|w| w == b"alex@example.com"));
+        let audit_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM intake_audit")
+            .fetch_one(&state.db).await.unwrap();
+        assert_eq!(audit_count, 1);
+    }
+
+    #[tokio::test]
+    async fn invalid_submission_is_not_persisted() {
+        let state = test_state().await;
+        let mut input = sample();
+        input.consent = false;
+        let response = submit(State(state.clone()), Json(input)).await.into_response();
+        assert_eq!(response.status(), StatusCode::UNPROCESSABLE_ENTITY);
+        let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM sealed_inquiries")
+            .fetch_one(&state.db).await.unwrap();
+        assert_eq!(count, 0);
+    }
+
+    #[tokio::test]
+    async fn honeypot_submission_is_not_persisted() {
+        let state = test_state().await;
+        let mut input = sample();
+        input.website = "automated-spam".into();
+        let response = submit(State(state.clone()), Json(input)).await.into_response();
+        assert_eq!(response.status(), StatusCode::ACCEPTED);
+        let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM sealed_inquiries")
+            .fetch_one(&state.db).await.unwrap();
+        assert_eq!(count, 0);
+    }
 }
