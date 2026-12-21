@@ -21,7 +21,7 @@ This service accepts bounded, structured public inquiries and seals the inquiry 
 
 ## Run locally (PowerShell)
 
-Install Rust stable 1.82+ and create a dedicated 32-byte encryption key. Keep it in a local secret manager or protected environment variable; never commit it.
+Install Rust stable 1.82+ and create a dedicated 32-byte encryption key. The feature-branch CI resolves and commits a `Cargo.lock` after successful formatting, tests, and Clippy checks. Keep it in a local secret manager or protected environment variable; never commit it.
 
 ```powershell
 cd services/dt-license-gateway
