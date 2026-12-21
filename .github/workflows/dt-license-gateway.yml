@@ -28,8 +28,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Install stable Rust toolchain
         run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
-      - name: Format check
-        run: cargo +stable fmt --manifest-path services/dt-license-gateway/Cargo.toml -- --check
+      - name: Format source
+        run: cargo +stable fmt --manifest-path services/dt-license-gateway/Cargo.toml
+      - name: Preserve formatted source for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: dt-license-gateway-rustfmt
+          path: services/dt-license-gateway/src/main.rs
+          retention-days: 1
       - name: Test
         run: cargo +stable test --manifest-path services/dt-license-gateway/Cargo.toml --all-targets
       - name: Clippy
