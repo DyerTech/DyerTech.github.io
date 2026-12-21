@@ -56,7 +56,8 @@ if(canvas){
     function program(v,f){const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,v));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
     function sphere(lat=72,lon=112){const p=[],n=[],idx=[];for(let y=0;y<=lat;y++){const v=y/lat,phi=v*Math.PI;for(let x=0;x<=lon;x++){const u=x/lon,theta=u*Math.PI*2;const X=-Math.cos(theta)*Math.sin(phi),Y=Math.cos(phi),Z=Math.sin(theta)*Math.sin(phi);p.push(X,Y,Z);n.push(X,Y,Z);}}for(let y=0;y<lat;y++)for(let x=0;x<lon;x++){const a=y*(lon+1)+x,b=a+lon+1;idx.push(a,b,a+1,b,b+1,a+1);}return {p:new Float32Array(p),n:new Float32Array(n),i:new Uint16Array(idx)};}
     function mesh(data){const vao=gl.createVertexArray();gl.bindVertexArray(vao);const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,data.p,gl.STATIC_DRAW);let loc=gl.getAttribLocation(planetProgram,"aPosition");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,data.n,gl.STATIC_DRAW);loc=gl.getAttribLocation(planetProgram,"aNormal");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.i,gl.STATIC_DRAW);gl.bindVertexArray(null);return {vao,count:data.i.length};}
-    const planetProgram=program(vertex,fragment),starProgram=program(starVertex,starFragment);
+    let planetProgram=null,starProgram=null;try{planetProgram=program(vertex,fragment);starProgram=program(starVertex,starFragment);}catch(error){console.error("Dyer-Tech shader compilation failed:",error);canvas.hidden=true;if(fallback){fallback.hidden=false;fallback.textContent="3D VIEW UNAVAILABLE · EXPLORE THE SYSTEMS BELOW";}}
+    if(planetProgram&&starProgram){
     const planet=mesh(sphere());
     const starData=new Float32Array(900*4);let seed=0xD1E7EC;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
     for(let i=0;i<900;i++){const k=i*4;starData[k]=(rand()-.5)*34;starData[k+1]=(rand()-.5)*22;starData[k+2]=-3-rand()*25;starData[k+3]=1+rand()*2.4;}
@@ -89,5 +90,6 @@ if(canvas){
     canvas.addEventListener("webglcontextrestored",()=>{location.reload();});
     document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!contextLost){lastTime=0;}});
     try{draw(0);}catch(error){console.error("Dyer-Tech renderer initialization failed:",error);canvas.hidden=true;if(fallback){fallback.hidden=false;fallback.textContent="3D VIEW UNAVAILABLE · EXPLORE THE SYSTEMS BELOW";}}
+    }
   }
 }
