@@ -27,7 +27,7 @@ Install Rust stable 1.82+ and create a dedicated 32-byte encryption key. Keep it
 cd services/dt-license-gateway
 New-Item -ItemType Directory -Force data
 $bytes = New-Object byte[] 32
-[Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
 $key = [Convert]::ToBase64String($bytes)
 $env:DT_LICENSE_ENCRYPTION_KEY_B64 = $key
 $env:DT_LICENSE_KEY_VERSION = "1"
