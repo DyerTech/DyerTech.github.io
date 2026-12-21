@@ -1,5 +1,5 @@
 use aes_gcm::{aead::{Aead, KeyInit, Payload}, Aes256Gcm, Nonce};
-use axum::{extract::State, http::{header, HeaderValue, Method, StatusCode}, response::IntoResponse, routing::{get, post}, Json, Router};
+use axum::{extract::State, http::{header, HeaderName, HeaderValue, Method, StatusCode}, response::IntoResponse, routing::{get, post}, Json, Router};
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
 use chrono::Utc;
 use rand::{rngs::OsRng, RngCore};
@@ -20,7 +20,6 @@ struct AppState {
     db: SqlitePool,
     cipher: Arc<Aes256Gcm>,
     key_version: i64,
-    allowed_origins: Arc<Vec<String>>,
     limiter: Arc<GlobalLimiter>,
 }
 
@@ -326,7 +325,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         db,
         cipher: Arc::new(Aes256Gcm::new_from_slice(&key_bytes)?),
         key_version,
-        allowed_origins: Arc::new(origins.clone()),
         limiter: Arc::new(GlobalLimiter::new(30.0, 0.5)),
     };
 
@@ -343,8 +341,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .with_state(state)
         .layer(RequestBodyLimitLayer::new(MAX_BODY_BYTES))
         .layer(cors)
-        .layer(SetResponseHeaderLayer::if_not_present(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff")))
+        .layer(SetResponseHeaderLayer::if_not_present(HeaderName::from_static("x-content-type-options"), HeaderValue::from_static("nosniff")))
         .layer(SetResponseHeaderLayer::if_not_present(header::CACHE_CONTROL, HeaderValue::from_static("no-store")))
+        .layer(SetResponseHeaderLayer::if_not_present(HeaderName::from_static("referrer-policy"), HeaderValue::from_static("no-referrer")))
+        .layer(SetResponseHeaderLayer::if_not_present(HeaderName::from_static("permissions-policy"), HeaderValue::from_static("camera=(), microphone=(), geolocation=()"))))
         .layer(TraceLayer::new_for_http());
 
     let address: SocketAddr = env::var("DT_LICENSE_BIND")
