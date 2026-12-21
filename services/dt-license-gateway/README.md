@@ -14,7 +14,7 @@ This service accepts bounded, structured public inquiries and seals the inquiry 
 - Field length and allowlist validation, consent enforcement, and a honeypot field.
 - AES-256-GCM authenticated encryption for the complete contact/inquiry payload; a fresh 96-bit nonce per record and inquiry UUID as additional authenticated data.
 - SQLite WAL persistence; only opaque inquiry ID, receipt timestamp, key version, nonce, ciphertext, and workflow state are stored in the inquiry table.
-- SHA-256 hash-linked intake audit events; audit records contain no contact data.
+- SHA-256 hash-linked intake audit events; SQLite triggers reject ordinary UPDATE/DELETE operations on audit rows; audit records contain no contact data.
 - Global in-process token bucket as an additional overload control.
 - Loopback-only bind by default, structured logs, no-store response header, and graceful shutdown.
 - No file uploads, no public record retrieval, no public status lookup, no payment handling, no customer account, and no connection to internal Dyer-Tech systems.
