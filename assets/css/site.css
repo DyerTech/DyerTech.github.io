@@ -145,3 +145,17 @@ body{background-color:#050a12;background-image:radial-gradient(ellipse at 78% 0%
 .contact-intent strong{font-size:13px}.contact-intent small{font-size:10px;color:#91a9bd}
 @media(max-width:900px){.challenge-grid{grid-template-columns:1fr}.challenge-card p{min-height:0}}
 @media(max-width:600px){.contact-intent-grid{grid-template-columns:1fr}}
+
+
+/* DYER-TECH ORIGINAL WORLD RENDERER */
+.orbit-stage{overflow:hidden}
+.dyer-world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:pan-y;outline:none}
+.orbit-stage:has(.dyer-world-canvas) .orbit{opacity:.28;pointer-events:none}
+.orbit-stage:has(.dyer-world-canvas) .orbit-label{z-index:4;backdrop-filter:blur(12px);background:rgba(5,14,25,.72);border-color:#4e9bbd88;box-shadow:0 0 24px #1d9fca20,inset 0 1px #b5f5ff20}
+.orbit-stage:has(.dyer-world-canvas) .orbit-label b{color:#83efff}
+.world-loading{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;color:#7ecfe0;font-size:8px;letter-spacing:.16em;font-weight:800;pointer-events:none;transition:opacity .35s}
+.world-loading span{width:6px;height:6px;border-radius:50%;background:#6ce9f6;box-shadow:0 0 14px #6ce9f6;animation:worldPulse 1.1s ease-in-out infinite}
+.world-loading[hidden]{opacity:0;visibility:hidden}
+@keyframes worldPulse{50%{opacity:.25;transform:scale(.65)}}
+@media(max-width:700px){.orbit-stage{height:360px}.dyer-world-canvas{opacity:.96}.orbit-stage .orbit-label{font-size:7px;padding:6px 7px}.label-governance{left:29%}.label-infrastructure{left:22%}}
+@media(prefers-reduced-motion:reduce){.world-loading span{animation:none}.orbit-stage .orbit{animation:none}}
