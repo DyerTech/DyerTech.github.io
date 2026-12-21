@@ -21,9 +21,10 @@
 - Directional lighting, procedural land/ocean coloration, surface detail, cloud-like variation, night-side illumination, and blue atmospheric rim.
 - GPU-rendered star field.
 - Three procedurally generated orbital paths and five moving satellite points around the globe, rendered with first-party GLSL and geometry.
-- Interactive pointer drag to rotate the globe and wheel input to adjust camera distance.
+- Interactive pointer drag to rotate the globe, wheel input to adjust camera distance, multitouch pinch zoom, and keyboard arrow/plus/minus controls on the dedicated World page.
 - Time-dependent surface/cloud movement, globe rotation, and orbital satellite motion for a temporal, “4D-style” visual impression. This is animated 3D graphics, not a claim of four spatial dimensions.
 - Reduced-motion mode disables automatic temporal animation.
+- Dedicated World page exposes keyboard-operable camera controls and accessible system links.
 - Device-pixel-ratio cap and resize observer.
 - Static site content and navigation remain HTML; the canvas is decorative and is not the sole way to navigate the portfolio.
 - No Three.js, rendering framework, CDN, remote texture, remote font, or external runtime library added.
