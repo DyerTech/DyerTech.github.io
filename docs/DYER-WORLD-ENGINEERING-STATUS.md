@@ -9,7 +9,9 @@
 ## Implemented in the repository
 
 - `assets/js/dyer-world.js` — original renderer control code, procedural sphere mesh generation, GLSL shader compilation, camera transforms, input handling, starfield buffers, animation loop, resize handling, and WebGL context-loss handling.
-- `index.html` — homepage hero now hosts the renderer canvas and loads the first-party ES module.
+- `index.html` — homepage hero now hosts the renderer canvas, includes an Explore World entry point, and loads the first-party ES module.
+- `pages/world.html` — dedicated immersive ecosystem page with five accessible territory links to existing system profile routes.
+- `sitemap.xml` — includes the new World page.
 - `assets/css/site.css` — renderer placement, HUD layering, responsive sizing, loading state, and reduced-motion styling.
 
 ## Rendering features in this first implementation
@@ -32,6 +34,8 @@
 | GitHub source commits | Confirmed for renderer, homepage, and stylesheet |
 | JavaScript parser check | Passed using JavaScript function-construction parse check |
 | Homepage canvas integration | Confirmed: one renderer canvas and local module reference |
+| Dedicated World page | Committed with five links to existing system profiles |
+| World page sitemap entry | Confirmed |
 | Remote runtime script references in homepage | None detected |
 | CSS integration marker | Confirmed |
 | GLSL compile on actual browser/GPU | Not yet verified |
