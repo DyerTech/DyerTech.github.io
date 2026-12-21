@@ -183,6 +183,8 @@ async fn initialize(db: &SqlitePool) -> Result<(), sqlx::Error> {
             event_hash TEXT NOT NULL UNIQUE
         )"
     ).execute(db).await?;
+    sqlx::query("CREATE TRIGGER IF NOT EXISTS intake_audit_no_update BEFORE UPDATE ON intake_audit BEGIN SELECT RAISE(ABORT, 'audit is append-only'); END").execute(db).await?;
+    sqlx::query("CREATE TRIGGER IF NOT EXISTS intake_audit_no_delete BEFORE DELETE ON intake_audit BEGIN SELECT RAISE(ABORT, 'audit is append-only'); END").execute(db).await?;
     Ok(())
 }
 
@@ -229,10 +231,10 @@ async fn submit(State(state): State<AppState>, Json(input): Json<InquiryInput>) 
     let created_at = Utc::now().to_rfc3339();
     let mut nonce_bytes = [0u8; 12];
     OsRng.fill_bytes(&mut nonce_bytes);
-    let aad = inquiry_id.as_bytes();
+    let aad = format!("{inquiry_id}:{}", state.key_version);
     let ciphertext = match state.cipher.encrypt(
         Nonce::from_slice(&nonce_bytes),
-        Payload { msg: plaintext.as_ref(), aad },
+        Payload { msg: plaintext.as_ref(), aad: aad.as_bytes() },
     ) {
         Ok(bytes) => bytes,
         Err(_) => { error!("inquiry encryption failed"); return StatusCode::INTERNAL_SERVER_ERROR.into_response(); }
@@ -308,8 +310,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if key_bytes.len() != 32 {
         return Err("DT_LICENSE_ENCRYPTION_KEY_B64 must decode to exactly 32 bytes".into());
     }
-    let key_version = env::var("DT_LICENSE_KEY_VERSION").ok()
-        .and_then(|v| v.parse::<i64>().ok()).unwrap_or(KEY_VERSION_DEFAULT);
+    let key_version = match env::var("DT_LICENSE_KEY_VERSION") {
+        Ok(value) => value.parse::<i64>()?,
+        Err(env::VarError::NotPresent) => KEY_VERSION_DEFAULT,
+        Err(err) => return Err(err.into()),
+    };
     if key_version < 1 { return Err("DT_LICENSE_KEY_VERSION must be positive".into()); }
 
     let database_url = env::var("DT_LICENSE_DATABASE_URL")
@@ -454,6 +459,19 @@ mod tests {
         let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM sealed_inquiries")
             .fetch_one(&state.db).await.unwrap();
         assert_eq!(count, 0);
+    }
+
+    #[tokio::test]
+    async fn audit_rows_reject_update_and_delete() {
+        let state = test_state().await;
+        let response = submit(State(state.clone()), Json(sample())).await.into_response();
+        assert_eq!(response.status(), StatusCode::ACCEPTED);
+        let update = sqlx::query("UPDATE intake_audit SET event_type='tampered'")
+            .execute(&state.db).await;
+        let delete = sqlx::query("DELETE FROM intake_audit")
+            .execute(&state.db).await;
+        assert!(update.is_err());
+        assert!(delete.is_err());
     }
 
     #[tokio::test]
